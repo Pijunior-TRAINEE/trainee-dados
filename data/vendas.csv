@@ -1,0 +1,65 @@
+Cliente,Produto,Quantidade,Valor,Regiao
+Ana,Notebook,1.0,3500.0,Sul
+Carlos,Mouse,3.0,150.0,Sudeste
+Mariana,Teclado,2.0,250.0,Norte
+Ana,Notebook,1.0,3500.0,Sul
+Pedro,Monitor,,1200.0,
+Pedro,Notebook,3.0,3500.0,Sudeste
+Bruno,Notebook,2.0,R$ 3500,Norte
+Amanda,Notebook,1.0,3500.0,Centro-Oeste
+Juliana,Mouse,5.0,150.0,Sudeste
+Diego,Mouse,2.0,150.0,Sudeste
+Bruno,SSD 1TB,2.0,480.0,Nordeste
+Thiago,Mouse,3.0,150.0,Nordeste
+Carlos,Mouse,2.0,"150,00",Norte
+Felipe,SSD 1TB,2.0,480.0,Nordeste
+Carlos,Monitor,3.0,1200.0,Centro-Oeste
+Beatriz,Webcam,5.0,450.0,Sudeste
+Rodrigo,Notebook,,3500.0,Nordeste
+Felipe,Mouse,1.0,150.0,
+Fernanda,Hub USB-C,1.0,180.0,Nordeste
+Larissa,Webcam,3.0,450.0,Nordeste
+Carolina,Monitor,4.0,1200.0,Nordeste
+Diego,Headset,2.0,320.0,Sudeste
+Carolina,Cadeira Ergonomica,2.0,1400.0,Sudeste
+Mariana,SSD 1TB,1.0,480.0,Sul
+Thiago,Headset,1.0,320.0,Sudeste
+Gabriel,Notebook,3.0,3500.0,Centro-Oeste
+Carlos,Mouse,1.0,150.0,Sudeste
+Carlos,Monitor,1.0,1200.0,Centro-Oeste
+Carlos,Mouse,3.0,150.0,Sudeste
+Bruno,Mouse,2.0,150.0,Sudeste
+Gabriel,Hub USB-C,1.0,180.0,Centro-Oeste
+Gabriel,Hub USB-C,3.0,180.0,Centro-Oeste
+Beatriz,Mouse,5.0,150.0,Sudeste
+Juliana,Teclado,10.0,250.0,Sudeste
+Lucas,Hub USB-C,10.0,180.0,Sul
+Fernanda,Hub USB-C,1.0,180.0,Sudeste
+Carlos,Notebook,1.0,3500.0,Sudeste
+Larissa,SSD 1TB,10.0,480.0,Sul
+Letícia,Webcam,2.0,450.0,Nordeste
+Camila,Hub USB-C,2.0,180.0,Sul
+Carolina,SSD 1TB,2.0,480.0,Sudeste
+Rafael,Headset,5.0,320.0,Centro-Oeste
+Mariana,Hub USB-C,2.0,180.0,Sul
+Diego,Mouse,3.0,150.0,Sudeste
+Carolina,Monitor,2.0,250.00,Sul
+Lucas,Mouse,1.0,150.0,Sudeste
+Thiago,SSD 1TB,2.0,480.0,Sudeste
+Carlos,Notebook,1.0,3500.0,Sudeste
+Amanda,Monitor,2.0,1200.0,Nordeste
+Letícia,Cadeira Ergonomica,2.0,1400.0,Centro-Oeste
+Camila,Monitor,1.0,1200.0,Sudeste
+Beatriz,Cadeira Ergonomica,4.0,1400.0,Sudeste
+Beatriz,Monitor,1.0,1200.0,Sul
+Thiago,Mouse,3.0,150.0,Nordeste
+Juliana,Hub USB-C,3.0,180.0,
+Carlos,Monitor,1.0,1200.0,Nordeste
+Carolina,Monitor,4.0,1200.0,Nordeste
+Felipe,Webcam,2.0,,Norte
+Diego,Mouse,1.0,150.0,
+Juliana,Mouse,4.0,150.0,Sul
+Larissa,Teclado,,250.0,Sudeste
+Ana,Mouse,,150.0,Nordeste
+Diego,Mouse,2.0,150.0,Sul
+Amanda,Hub USB-C,2.0,180.0,Sudeste

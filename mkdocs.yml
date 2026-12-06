@@ -1,0 +1,53 @@
+site_name: Trainee Dados - Pi Júnior
+site_description: Trainee de Ciência de Dados da diretoria de Projetos da Pi Júnior UFMG
+repo_name: trainee-dados
+repo_url: https://github.com/Pijunior-TRAINEE/trainee-dados.git
+docs_dir: docs
+theme:
+  name: material
+  language: pt-BR
+  features:
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.tasklist:
+      custom_checkbox: true
+nav:
+  - Início: index.md
+  - Fundamentos de Ciência de Dados:
+      - "Introdução à Ciência de Dados": 01-introducao.md
+      - "Pandas: manipulação, limpeza e filtragem": 02-pandas.md
+      - "Visualização de Dados": 03-visualizacao.md
+      - "Fundamentos de Probabilidade": 04-probabilidade.md
+      - "Amostragem e Distribuições": 05-amostragem.md
+      - "Intervalos de Confiança": 06-intervalos-confianca.md
+      - "Testes de Hipótese e P-valor": 07-testes-hipotese-pvalor.md
+  - "Desafio: campanha comercial": desafio-campanha-comercial.md
+
+copyright: >
+  Equipe de Projetos — Pi Júnior UFMG
+
+extra:
+  generator: false
+  social:
+    - icon: fontawesome/solid/book
+      link: https://pijunior-ufmg.github.io/pi-lib/
+      name: Pi-Lib (Base de Conhecimento)
+    - icon: fontawesome/solid/globe
+      link: https://www.pijunior.com.br/
+      name: Site Oficial Pi Júnior
+    - icon: fontawesome/brands/instagram
+      link: https://www.instagram.com/pijunior_/
+      name: Instagram @pijunior_
+    - icon: fontawesome/solid/envelope
+      link: mailto:projetos@pijunior.com.br
+      name: E-mail de contato

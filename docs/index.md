@@ -16,6 +16,15 @@ Este módulo apresenta conceitos e ferramentas para transformar dados em anális
 | 06 | [Intervalos de Confiança](06-intervalos-confianca.md) | Estimativas e quantificação da incerteza. |
 | 07 | [Testes de Hipótese e P-valor](07-testes-hipotese-pvalor.md) | Hipóteses, significância estatística e interpretação de evidências. |
 
+Ao final da trilha, há um **[desafio integrador](desafio-campanha-comercial.md)** que reúne todos os capítulos em uma análise completa.
+
+## Bases de dados
+
+As bases usadas nos exemplos e no desafio vivem em [`data/`](https://github.com/Pijunior-TRAINEE/trainee-dados/tree/main/data) e já acompanham o repositório:
+
+- `vendas.csv` — base comercial do capítulo 02 (Pandas);
+- `leads_campanha.csv` — base do desafio integrador.
+
 ## Como utilizar os materiais
 
 1. Leia os capítulos na ordem proposta.
