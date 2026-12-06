@@ -198,8 +198,10 @@ A Ciência de Dados pode aparecer em diferentes entregáveis da carta de serviç
 5. Como esses entregáveis poderiam contribuir para a tomada de decisão?
 
 !!! success "Entregável esperado"
-    Resposta estruturada, demonstrando a compreensão do problema e a relação entre Ciência de Dados e
-    necessidades empresariais.
+    Um **notebook Jupyter (`.ipynb`)** criado por você, com as respostas em células de texto (Markdown),
+    demonstrando a compreensão do problema e a relação entre Ciência de Dados e necessidades empresariais.
+
+    Salve em `entregas/<seu-nome>/capitulo-01/src/` (veja [como entregar os exercícios](index.md)).
 
 ---
 
@@ -223,6 +225,6 @@ Marque o que você já consegue fazer:
 | [Harvard CS109: Data Science](https://github.com/cs109) | Curso universitário (materiais abertos) | en | Referência de organização pedagógica: coleta, preparação, amostragem e análise exploratória. |
 | [pandas: User Guide](https://pandas.pydata.org/docs/user_guide/) | Documentação oficial | en | Visão geral das estruturas de dados que serão usadas no próximo capítulo. |
 
-*Links verificados em: [PREENCHER: dia/mês/ano]*
+*Links verificados em: [06/12/2026]*
 
 **Próximo capítulo:** [02. Manipulação, limpeza e filtragem de dados com Pandas](02-pandas.md)

@@ -430,8 +430,12 @@ df_tratado.to_csv(
 ```
 
 !!! success "Entregável esperado"
-    **Notebook Jupyter** contendo os códigos utilizados, as justificativas das transformações e uma breve
-    explicação sobre como a qualidade dos dados influencia a confiabilidade de um dashboard empresarial.
+    Um **notebook Jupyter (`.ipynb`)** que **você cria do zero** — não há notebook pronto para baixar. Ele deve
+    conter os códigos utilizados, as justificativas das transformações e uma breve explicação sobre como a
+    qualidade dos dados influencia a confiabilidade de um dashboard empresarial.
+
+    Salve em `entregas/<seu-nome>/capitulo-02/src/` junto com a base tratada exportada (em `entregaveis/`, se
+    desejar) — veja [como entregar os exercícios](index.md).
 
 ---
 
@@ -457,7 +461,7 @@ Marque o que você já consegue fazer:
 | [pandas: User Guide](https://pandas.pydata.org/docs/user_guide/) | Documentação oficial | en | Estruturas de dados, leitura de arquivos, seleção, valores ausentes, duplicatas e agrupamentos. Comece pelo guia **10 minutes to pandas**. |
 | [Harvard CS109: Data Science](https://github.com/cs109) | Curso universitário (materiais abertos) | en | Organização do fluxo de preparação de dados em projetos de Ciência de Dados. |
 
-*Links verificados em: [PREENCHER: dia/mês/ano]*
+*Links verificados em: [06/12/2026]*
 
 **Capítulo anterior:** [01. Introdução à Ciência de Dados](01-introducao.md)
 **Próximo capítulo:** [03. Visualização de dados](03-visualizacao.md)

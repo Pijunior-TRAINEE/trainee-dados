@@ -388,6 +388,13 @@ A entrega deverá conter:
 4. **Reprodutibilidade:** registro das bibliotecas utilizadas e das sementes aleatórias adotadas nas
    simulações.
 
+!!! info "Onde entregar e autonomia"
+    O notebook é **criado por você** — não há um arquivo pronto para baixar. Organize as células como preferir,
+    desde que o raciocínio fique documentado. Entregue todo o projeto (notebook, relatório e README) dentro de
+    `entregas/<seu-nome>/desafio/`, executando o notebook a partir da raiz dessa pasta (para que o caminho
+    `data/leads_campanha.csv` funcione). Veja [como entregar os exercícios](index.md) e o fluxo de Fork + Pull
+    Request no `README.md` do repositório.
+
 ### 11.1 Orientação para o relatório executivo
 
 O relatório não deve reproduzir todas as etapas do notebook. Ele deve **responder à pergunta central do desafio

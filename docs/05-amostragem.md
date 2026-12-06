@@ -257,8 +257,10 @@ coleta, será necessário definir:
     ```
 
 !!! success "Entregável esperado"
-    Notebook Jupyter com o planejamento amostral, a justificativa metodológica e a análise descritiva dos
-    resultados.
+    Um **notebook Jupyter (`.ipynb`)** que **você cria do zero**, com o planejamento amostral, a justificativa
+    metodológica e a análise descritiva dos resultados.
+
+    Salve em `entregas/<seu-nome>/capitulo-05/src/` (veja [como entregar os exercícios](index.md)).
 
 ---
 

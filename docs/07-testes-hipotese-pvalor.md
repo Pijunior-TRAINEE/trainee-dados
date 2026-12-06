@@ -268,8 +268,10 @@ Testes de hipótese podem aparecer em projetos como:
     teste mudam. No SciPy, veja `ttest_rel` (pareados) e `ttest_ind` (independentes).
 
 !!! success "Entregável esperado"
-    Notebook Jupyter com as hipóteses, os procedimentos estatísticos, os resultados e uma interpretação
-    empresarial fundamentada.
+    Um **notebook Jupyter (`.ipynb`)** que **você cria do zero**, com as hipóteses, os procedimentos
+    estatísticos, os resultados e uma interpretação empresarial fundamentada.
+
+    Salve em `entregas/<seu-nome>/capitulo-07/src/` (veja [como entregar os exercícios](index.md)).
 
 ---
 

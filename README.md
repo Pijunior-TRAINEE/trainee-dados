@@ -20,18 +20,25 @@ Você **não** deve alterar os arquivos dentro de `docs/` (que contêm o materia
    git checkout -b feat/dados-m01-<seu-nome>
 ```
 
-3. **Crie a estrutura da sua entrega** dentro de `entregas/<seu-nome>/`:
+3. **Crie a estrutura da sua entrega** dentro de `entregas/<seu-nome>/`. Cada exercício é entregue como um **notebook Jupyter (`.ipynb`) que você cria do zero** (não há notebook pronto):
 
 ```
 entregas/<seu-nome>/
-├── docs/
-│   └── nota-m01.md            # Nota em Markdown com reflexão e resposta de pesquisa
-├── src/                       # Código-fonte ou notebooks (mantenha a pasta mesmo em desafios sem código)
-│   └── .gitkeep
-├── entregaveis/               # Artefatos: relatórios, gráficos, prints ou exports
-│   └── .gitkeep
-└── README.md                  # Apresentação da entrega e passos para reproduzir
+├── capitulo-01/
+│   ├── src/<seu-notebook>.ipynb   # Notebook Jupyter do exercício (você cria)
+│   ├── docs/nota-m01.md           # Reflexão escrita (recomendado)
+│   └── entregaveis/               # Gráficos exportados, relatórios, prints ou exports
+├── capitulo-02/
+│   └── ...
+├── capitulo-07/
+│   └── ...
+└── desafio/
+    ├── notebooks/analise_campanha.ipynb
+    ├── reports/relatorio_executivo.pdf
+    └── README.md
 ```
+
+> Mais detalhes sobre o formato das entregas na seção **"Como entregar os exercícios (notebooks)"** do site.
 
 4. **Commit e Push** seguindo Conventional Commits:
 ```bash

@@ -279,8 +279,11 @@ Para **cada gráfico**, deverá responder:
 - Quais limitações existem na interpretação?
 
 !!! success "Entregável esperado"
-    **Notebook Jupyter** com as visualizações e suas respectivas interpretações, acompanhado de uma proposta
-    de indicadores que poderiam compor um dashboard empresarial.
+    Um **notebook Jupyter (`.ipynb`)** que **você cria do zero**, com as visualizações, suas respectivas
+    interpretações e uma proposta de indicadores que poderiam compor um dashboard empresarial. Exporte os
+    gráficos para `entregaveis/` se quiser.
+
+    Salve em `entregas/<seu-nome>/capitulo-03/src/` (veja [como entregar os exercícios](index.md)).
 
 ---
 
@@ -304,7 +307,7 @@ Marque o que você já consegue fazer:
 | [Matplotlib: Tutorials](https://matplotlib.org/stable/tutorials/) | Documentação oficial | en | Construção e personalização de gráficos. Comece pelo **Pyplot tutorial**. |
 | [Seaborn: User guide and tutorial](https://seaborn.pydata.org/tutorial.html) | Documentação oficial | en | Gráficos estatísticos, distribuições e relações entre variáveis. |
 
-*Links verificados em: [PREENCHER: dia/mês/ano]*
+*Links verificados em: [06/12/2026]*
 
 **Capítulo anterior:** [02. Manipulação, limpeza e filtragem de dados com Pandas](02-pandas.md)
 **Próximo capítulo:** [04. Fundamentos de Probabilidade](04-probabilidade.md)
