@@ -1,0 +1,1375 @@
+
+<!doctype html>
+<html lang="pt" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Trainee de Ciência de Dados da diretoria de Projetos da Pi Júnior UFMG">
+      
+      
+      
+      
+        <link rel="prev" href="../04-probabilidade/">
+      
+      
+        <link rel="next" href="../06-intervalos-confianca/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Amostragem e Distribuições - Trainee Dados - Pi Júnior</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#05-amostragem-e-distribuicoes" class="md-skip">
+          Pular para conteúdo
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabeçalho">
+    <a href=".." title="Trainee Dados - Pi Júnior" class="md-header__button md-logo" aria-label="Trainee Dados - Pi Júnior" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Trainee Dados - Pi Júnior
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Amostragem e Distribuições
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Buscar" placeholder="Buscar" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Pesquisar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpar" aria-label="Limpar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando busca
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Pijunior-TRAINEE/trainee-dados.git" title="Ir para repositório" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    trainee-dados
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegação" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Trainee Dados - Pi Júnior" class="md-nav__button md-logo" aria-label="Trainee Dados - Pi Júnior" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Trainee Dados - Pi Júnior
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Pijunior-TRAINEE/trainee-dados.git" title="Ir para repositório" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    trainee-dados
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Início
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fundamentos de Ciência de Dados
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Fundamentos de Ciência de Dados
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-introducao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introdução à Ciência de Dados
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-pandas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pandas: manipulação, limpeza e filtragem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-visualizacao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visualização de Dados
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-probabilidade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fundamentos de Probabilidade
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Amostragem e Distribuições
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Amostragem e Distribuições
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-apresentacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Apresentação
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-populacao-e-amostra" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. População e amostra
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-por-que-utilizar-amostras" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Por que utilizar amostras?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-tipos-de-amostragem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Tipos de amostragem
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Tipos de amostragem">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-amostragem-aleatoria-simples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Amostragem aleatória simples
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-amostragem-estratificada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Amostragem estratificada
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-amostragem-sistematica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Amostragem sistemática
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-amostragem-por-conveniencia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 Amostragem por conveniência
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-vies-de-selecao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Viés de seleção
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-distribuicao-dos-dados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Distribuição dos dados
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-media-mediana-e-desvio-padrao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Média, mediana e desvio-padrão
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-distribuicao-amostral-e-erro-padrao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Distribuição amostral e erro-padrão
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-aplicacao-na-pi-junior" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Aplicação na Pi Júnior
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-exercicio-de-fixacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Exercício de fixação
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Checklist
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#referencias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Referências
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-intervalos-confianca/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Intervalos de Confiança
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-testes-hipotese-pvalor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testes de Hipótese e P-valor
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../desafio-campanha-comercial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Desafio: campanha comercial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-apresentacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Apresentação
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-populacao-e-amostra" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. População e amostra
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-por-que-utilizar-amostras" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Por que utilizar amostras?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-tipos-de-amostragem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Tipos de amostragem
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Tipos de amostragem">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-amostragem-aleatoria-simples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Amostragem aleatória simples
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-amostragem-estratificada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Amostragem estratificada
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-amostragem-sistematica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Amostragem sistemática
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-amostragem-por-conveniencia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 Amostragem por conveniência
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-vies-de-selecao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Viés de seleção
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-distribuicao-dos-dados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Distribuição dos dados
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-media-mediana-e-desvio-padrao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Média, mediana e desvio-padrão
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-distribuicao-amostral-e-erro-padrao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Distribuição amostral e erro-padrão
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-aplicacao-na-pi-junior" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Aplicação na Pi Júnior
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-exercicio-de-fixacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Exercício de fixação
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Checklist
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#referencias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Referências
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="05-amostragem-e-distribuicoes">05. Amostragem e Distribuições<a class="headerlink" href="#05-amostragem-e-distribuicoes" title="Permanent link">&para;</a></h1>
+<div class="admonition info">
+<p class="admonition-title">Para quem é este capítulo</p>
+<p>Para trainees da Pi Júnior que concluíram os capítulos 01 a 04.
+<strong>Não é necessário conhecimento prévio de estatística.</strong></p>
+<p><strong>Tempo estimado:</strong> de 1 h 30 a 2 h (leitura e exercício).</p>
+</div>
+<p><strong>Ao final, você será capaz de:</strong></p>
+<ul>
+<li>diferenciar <strong>população</strong>, <strong>amostra</strong>, <strong>parâmetro</strong> e <strong>estatística</strong>;</li>
+<li>escolher um método de amostragem e justificar a escolha;</li>
+<li>reconhecer o <strong>viés de seleção</strong>;</li>
+<li>descrever uma distribuição usando média, mediana e desvio-padrão;</li>
+<li>distinguir a distribuição dos dados da <strong>distribuição amostral</strong>;</li>
+<li>planejar uma amostra para um projeto empresarial.</li>
+</ul>
+<hr />
+<h2 id="1-apresentacao">1. Apresentação<a class="headerlink" href="#1-apresentacao" title="Permanent link">&para;</a></h2>
+<p>Em muitos projetos empresariais, não é possível coletar ou analisar informações de todos os indivíduos,
+clientes ou operações de uma organização.</p>
+<p>Imagine uma empresa com 50 mil clientes que deseja avaliar o nível de satisfação de sua base. Entrar em contato
+com todos pode exigir tempo, recursos financeiros e uma estrutura operacional considerável.</p>
+<p>Uma alternativa é selecionar uma parcela desses clientes e utilizar suas respostas para compreender
+características da população. Esse processo está relacionado à <strong>amostragem</strong>.</p>
+<p>A amostragem é um dos fundamentos da estatística inferencial e precisa ser compreendida antes de avançarmos para
+intervalos de confiança e testes de hipóteses.</p>
+<hr />
+<h2 id="2-populacao-e-amostra">2. População e amostra<a class="headerlink" href="#2-populacao-e-amostra" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Conceito</th>
+<th>Definição</th>
+<th>Exemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>População</strong></td>
+<td>Conjunto completo de elementos sobre os quais desejamos obter informações.</td>
+<td>Todos os clientes ativos de uma empresa.</td>
+</tr>
+<tr>
+<td><strong>Amostra</strong></td>
+<td>Parcela da população selecionada para uma pesquisa ou análise.</td>
+<td>500 clientes selecionados entre os ativos.</td>
+</tr>
+<tr>
+<td><strong>Parâmetro</strong></td>
+<td>Medida numérica que descreve uma característica da população.</td>
+<td>A verdadeira proporção de clientes satisfeitos.</td>
+</tr>
+<tr>
+<td><strong>Estatística</strong></td>
+<td>Medida calculada com os dados de uma amostra.</td>
+<td>A proporção de satisfeitos entre os 500 participantes.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">Ideia central</p>
+<p>Normalmente o <strong>parâmetro</strong> populacional é desconhecido. Usamos a <strong>estatística</strong> amostral para estimá-lo.</p>
+</div>
+<hr />
+<h2 id="3-por-que-utilizar-amostras">3. Por que utilizar amostras?<a class="headerlink" href="#3-por-que-utilizar-amostras" title="Permanent link">&para;</a></h2>
+<p>A amostragem pode proporcionar:</p>
+<ul>
+<li>redução de custos;</li>
+<li>economia de tempo;</li>
+<li>maior viabilidade operacional;</li>
+<li>facilidade na coleta de informações;</li>
+<li>possibilidade de estudar populações numerosas.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Amostra traz incerteza</p>
+<p>Uma amostra pode apresentar características diferentes da população, mesmo quando selecionada adequadamente.
+Os resultados mudam de uma amostra para outra: é a <strong>variabilidade amostral</strong>.</p>
+</div>
+<hr />
+<h2 id="4-tipos-de-amostragem">4. Tipos de amostragem<a class="headerlink" href="#4-tipos-de-amostragem" title="Permanent link">&para;</a></h2>
+<h3 id="41-amostragem-aleatoria-simples">4.1 Amostragem aleatória simples<a class="headerlink" href="#41-amostragem-aleatoria-simples" title="Permanent link">&para;</a></h3>
+<p>Todos os elementos da população têm a mesma probabilidade de serem selecionados.</p>
+<p><em>Exemplo:</em> selecionar aleatoriamente 200 clientes de uma base com 5 mil registros.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="c1"># Base fictícia com 5 mil clientes</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"id_cliente"</span><span class="p">:</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5001</span><span class="p">)})</span>
+
+<span class="n">amostra</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+<span class="n">amostra</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+</code></pre></div>
+<p>O parâmetro <code>random_state</code> permite reproduzir a seleção quando os dados e o procedimento permanecem iguais.</p>
+<h3 id="42-amostragem-estratificada">4.2 Amostragem estratificada<a class="headerlink" href="#42-amostragem-estratificada" title="Permanent link">&para;</a></h3>
+<p>A população é dividida em grupos, chamados <strong>estratos</strong>, e são selecionados elementos de cada grupo.</p>
+<p><em>Exemplo:</em> selecionar clientes proporcionalmente às regiões de atuação da empresa.</p>
+<p>É útil quando determinados grupos precisam estar representados na amostra.</p>
+<h3 id="43-amostragem-sistematica">4.3 Amostragem sistemática<a class="headerlink" href="#43-amostragem-sistematica" title="Permanent link">&para;</a></h3>
+<p>Os elementos são selecionados seguindo um intervalo definido, após um ponto inicial.</p>
+<p><em>Exemplo:</em> selecionar um cliente a cada 20 registros de uma lista previamente organizada.</p>
+<p>Exige cuidado com possíveis padrões existentes na ordenação da lista.</p>
+<h3 id="44-amostragem-por-conveniencia">4.4 Amostragem por conveniência<a class="headerlink" href="#44-amostragem-por-conveniencia" title="Permanent link">&para;</a></h3>
+<p>Os participantes são selecionados pela facilidade de acesso.</p>
+<p><em>Exemplo:</em> pesquisar apenas os clientes que visitaram a loja em determinado dia.</p>
+<p>Embora simples, pode gerar amostras pouco representativas e <strong>limita a generalização</strong> dos resultados.</p>
+<hr />
+<h2 id="5-vies-de-selecao">5. Viés de seleção<a class="headerlink" href="#5-vies-de-selecao" title="Permanent link">&para;</a></h2>
+<p>Um dos maiores riscos de uma pesquisa é selecionar participantes que não representam adequadamente a população
+estudada.</p>
+<div class="admonition note">
+<p class="admonition-title">Exemplo: a pesquisa no evento promocional</p>
+<p>Uma empresa quer avaliar a satisfação de <strong>todos</strong> os seus clientes, mas pesquisa apenas quem participou de
+um evento promocional. Esse grupo pode ser diferente dos demais clientes, e os resultados podem não
+representar a percepção da população.</p>
+</div>
+<p>Esse problema é conhecido como <strong>viés de seleção</strong>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Amostra grande não corrige viés</p>
+<p>A qualidade do processo de seleção é tão importante quanto o tamanho da amostra.</p>
+</div>
+<hr />
+<h2 id="6-distribuicao-dos-dados">6. Distribuição dos dados<a class="headerlink" href="#6-distribuicao-dos-dados" title="Permanent link">&para;</a></h2>
+<p>Uma distribuição representa como os valores de uma variável estão organizados. Ela permite observar:</p>
+<ul>
+<li>frequência dos valores;</li>
+<li>concentração de observações;</li>
+<li>dispersão;</li>
+<li>assimetria;</li>
+<li>possíveis valores extremos.</li>
+</ul>
+<p><em>Exemplo:</em> ao analisar o valor das compras, uma empresa pode descobrir que a maioria dos clientes faz transações
+de baixo valor, enquanto uma pequena parcela faz compras muito elevadas. Isso afeta a interpretação da média.</p>
+<table>
+<thead>
+<tr>
+<th>Formato</th>
+<th>Característica</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Simétrica</strong></td>
+<td>Comportamento aproximadamente equilibrado em torno do centro.</td>
+</tr>
+<tr>
+<td><strong>Assimétrica</strong></td>
+<td>Observações concentradas em uma região e uma cauda mais alongada em outra.</td>
+</tr>
+<tr>
+<td><strong>Normal</strong></td>
+<td>Formato aproximadamente simétrico e de sino.</td>
+</tr>
+</tbody>
+</table>
+<p>A distribuição normal é muito usada em modelos estatísticos, mas <strong>não deve ser presumida</strong> para qualquer
+conjunto de dados.</p>
+<hr />
+<h2 id="7-media-mediana-e-desvio-padrao">7. Média, mediana e desvio-padrão<a class="headerlink" href="#7-media-mediana-e-desvio-padrao" title="Permanent link">&para;</a></h2>
+<p><strong>Média:</strong> soma dos valores dividida pela quantidade de observações.</p>
+<div class="arithmatex">\[
+\bar{x}=\frac{\sum_{i=1}^{n}x_i}{n}
+\]</div>
+<p><strong>Mediana:</strong> valor central de uma sequência ordenada.</p>
+<p><strong>Desvio-padrão:</strong> medida da dispersão dos valores em relação à média.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"Valor"</span><span class="p">:</span> <span class="p">[</span><span class="mi">80</span><span class="p">,</span> <span class="mi">95</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">110</span><span class="p">,</span> <span class="mi">120</span><span class="p">,</span> <span class="mi">130</span><span class="p">,</span> <span class="mi">2500</span><span class="p">]})</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Média:"</span><span class="p">,</span> <span class="n">df</span><span class="p">[</span><span class="s2">"Valor"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Mediana:"</span><span class="p">,</span> <span class="n">df</span><span class="p">[</span><span class="s2">"Valor"</span><span class="p">]</span><span class="o">.</span><span class="n">median</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Desvio-padrão:"</span><span class="p">,</span> <span class="n">df</span><span class="p">[</span><span class="s2">"Valor"</span><span class="p">]</span><span class="o">.</span><span class="n">std</span><span class="p">())</span>
+</code></pre></div>
+<p>Essas medidas devem ser <strong>interpretadas em conjunto</strong>.</p>
+<div class="admonition tip">
+<p class="admonition-title">Ticket médio pode enganar</p>
+<p>Poucas transações muito altas podem elevar o ticket médio. Nesse cenário, a <strong>mediana</strong> pode representar
+melhor o comportamento típico dos clientes. Compare os dois valores no exemplo acima.</p>
+</div>
+<hr />
+<h2 id="8-distribuicao-amostral-e-erro-padrao">8. Distribuição amostral e erro-padrão<a class="headerlink" href="#8-distribuicao-amostral-e-erro-padrao" title="Permanent link">&para;</a></h2>
+<p>A distribuição dos <strong>dados observados</strong> não é a mesma coisa que a <strong>distribuição amostral</strong> de uma estatística.</p>
+<p>Imagine que selecionamos várias amostras de uma mesma população e calculamos a média de cada uma. As médias
+obtidas formam a <strong>distribuição amostral da média</strong>, que mostra como essa estatística varia entre amostras.</p>
+<p>Quando as condições do <strong>Teorema Central do Limite</strong> são atendidas, a distribuição amostral da média tende a se
+aproximar de uma normal à medida que o tamanho da amostra aumenta.</p>
+<p>No caso usual de observações independentes e variância populacional finita, o <strong>erro-padrão da média</strong> pode ser
+estimado por:</p>
+<div class="arithmatex">\[
+EP(\bar{x})=\frac{s}{\sqrt{n}}
+\]</div>
+<p>Em que:</p>
+<ul>
+<li><span class="arithmatex">\(s\)</span> é o desvio-padrão amostral;</li>
+<li><span class="arithmatex">\(n\)</span> é o tamanho da amostra.</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Erro-padrão e desvio-padrão</p>
+<p>O erro-padrão descreve a variabilidade esperada da <strong>estimativa</strong> entre amostras, não a dispersão individual
+dos dados.</p>
+</div>
+<hr />
+<h2 id="9-aplicacao-na-pi-junior">9. Aplicação na Pi Júnior<a class="headerlink" href="#9-aplicacao-na-pi-junior" title="Permanent link">&para;</a></h2>
+<p>A Pi Júnior foi contratada para fazer uma pesquisa de satisfação em uma empresa com 10 mil clientes. Antes da
+coleta, será necessário definir:</p>
+<ol>
+<li>Quem compõe a população?</li>
+<li>Qual característica será investigada?</li>
+<li>Como os participantes serão selecionados?</li>
+<li>Qual será o tamanho da amostra?</li>
+<li>Existem grupos que precisam estar representados?</li>
+<li>Quais limitações podem comprometer a pesquisa?</li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">Lembre-se</p>
+<p>Uma amostra inadequada pode comprometer todo o projeto, mesmo que os cálculos posteriores estejam corretos.</p>
+</div>
+<hr />
+<h2 id="10-exercicio-de-fixacao">10. Exercício de fixação<a class="headerlink" href="#10-exercicio-de-fixacao" title="Permanent link">&para;</a></h2>
+<div class="admonition question">
+<p class="admonition-title">Desafio: planejamento de uma pesquisa de satisfação</p>
+<p>Uma empresa possui 8 mil clientes ativos distribuídos em quatro regiões. Ela deseja avaliar a satisfação dos
+clientes e compreender se existem diferenças entre as regiões.</p>
+</div>
+<p><strong>O que fazer:</strong></p>
+<ol>
+<li>Identifique a população.</li>
+<li>Defina uma estratégia de amostragem.</li>
+<li>Justifique a escolha do método.</li>
+<li>Identifique possíveis vieses.</li>
+<li>Simule a seleção de uma amostra em Python.</li>
+<li>Calcule média, mediana e desvio-padrão das respostas.</li>
+<li>Construa uma visualização da distribuição das avaliações.</li>
+</ol>
+<div class="admonition tip">
+<p class="admonition-title">Dados para a simulação</p>
+<p>Use a base fictícia abaixo como ponto de partida. As notas são sorteadas, então não representam clientes reais.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>
+<span class="n">clientes</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+    <span class="s2">"id_cliente"</span><span class="p">:</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">8001</span><span class="p">),</span>
+    <span class="s2">"regiao"</span><span class="p">:</span> <span class="n">rng</span><span class="o">.</span><span class="n">choice</span><span class="p">([</span><span class="s2">"Norte"</span><span class="p">,</span> <span class="s2">"Sul"</span><span class="p">,</span> <span class="s2">"Leste"</span><span class="p">,</span> <span class="s2">"Oeste"</span><span class="p">],</span> <span class="n">size</span><span class="o">=</span><span class="mi">8000</span><span class="p">),</span>
+    <span class="s2">"nota"</span><span class="p">:</span> <span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">8000</span><span class="p">),</span>
+<span class="p">})</span>
+</code></pre></div>
+</div>
+<div class="admonition success">
+<p class="admonition-title">Entregável esperado</p>
+<p>Um <strong>notebook Jupyter (<code>.ipynb</code>)</strong> que <strong>você cria do zero</strong>, com o planejamento amostral, a justificativa
+metodológica e a análise descritiva dos resultados.</p>
+<p>Salve em <code>entregas/&lt;seu-nome&gt;/capitulo-05/src/</code> (veja <a href="../">como entregar os exercícios</a>).</p>
+</div>
+<hr />
+<h2 id="11-checklist">11. Checklist<a class="headerlink" href="#11-checklist" title="Permanent link">&para;</a></h2>
+<p>Marque o que você já consegue fazer:</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Diferencio população, amostra, parâmetro e estatística.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Comparo amostragem aleatória simples, estratificada, sistemática e por conveniência.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Identifico um viés de seleção e sei que aumentar a amostra não o elimina.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Interpreto média, mediana e desvio-padrão em conjunto.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Explico a diferença entre desvio-padrão e erro-padrão.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Planejo a amostra de uma pesquisa simples.</li>
+</ul>
+<hr />
+<h2 id="referencias">Referências<a class="headerlink" href="#referencias" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Recurso</th>
+<th>Tipo</th>
+<th>Idioma</th>
+<th>Para quê</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://openstax.org/books/introductory-statistics-2e/pages/preface">OpenStax: Introductory Statistics 2e</a></td>
+<td>Livro didático aberto</td>
+<td>en</td>
+<td>Amostragem, distribuições e Teorema Central do Limite.</td>
+</tr>
+</tbody>
+</table>
+<p><em>Links verificados em: 03/12/2026</em></p>
+<p><strong>Capítulo anterior:</strong> <a href="../04-probabilidade/">04. Fundamentos de Probabilidade</a></p>
+<p><strong>Próximo capítulo:</strong> <a href="../06-intervalos-confianca/">06. Intervalos de confiança</a></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Voltar para o topo
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Equipe de Projetos — Pi Júnior UFMG
+
+    </div>
+  
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://pijunior-ufmg.github.io/pi-lib/" target="_blank" rel="noopener" title="Pi-Lib (Base de Conhecimento)" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M384 512H96c-53 0-96-43-96-96V96C0 43 43 0 96 0h304c26.5 0 48 21.5 48 48v288c0 20.9-13.4 38.7-32 45.3V448c17.7 0 32 14.3 32 32s-14.3 32-32 32zM96 384c-17.7 0-32 14.3-32 32s14.3 32 32 32h256v-64zm32-232c0 13.3 10.7 24 24 24h176c13.3 0 24-10.7 24-24s-10.7-24-24-24H152c-13.3 0-24 10.7-24 24m24 72c-13.3 0-24 10.7-24 24s10.7 24 24 24h176c13.3 0 24-10.7 24-24s-10.7-24-24-24z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://www.pijunior.com.br/" target="_blank" rel="noopener" title="Site Oficial Pi Júnior" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://www.instagram.com/pijunior_/" target="_blank" rel="noopener" title="Instagram @pijunior_" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M224.3 141a115 115 0 1 0-.6 230 115 115 0 1 0 .6-230m-.6 40.4a74.6 74.6 0 1 1 .6 149.2 74.6 74.6 0 1 1-.6-149.2m93.4-45.1a26.8 26.8 0 1 1 53.6 0 26.8 26.8 0 1 1-53.6 0m129.7 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8M399 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="mailto:projetos@pijunior.com.br" target="_blank" rel="noopener" title="E-mail de contato" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4l208 156a48 48 0 0 0 57.6 0l208-156c12.1-9.1 19.2-23.3 19.2-38.4 0-26.5-21.5-48-48-48zM0 196v188c0 35.3 28.7 64 64 64h384c35.3 0 64-28.7 64-64V196L313.6 344.8c-34.1 25.6-81.1 25.6-115.2 0z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "mais 1 nesta p\u00e1gina", "search.result.more.other": "# mais nesta p\u00e1gina", "search.result.none": "Nenhum documento encontrado", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

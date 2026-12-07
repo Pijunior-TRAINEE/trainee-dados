@@ -1,0 +1,1331 @@
+
+<!doctype html>
+<html lang="pt" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Trainee de Ciência de Dados da diretoria de Projetos da Pi Júnior UFMG">
+      
+      
+      
+      
+        <link rel="prev" href="../05-amostragem/">
+      
+      
+        <link rel="next" href="../07-testes-hipotese-pvalor/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Intervalos de Confiança - Trainee Dados - Pi Júnior</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#06-intervalos-de-confianca" class="md-skip">
+          Pular para conteúdo
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabeçalho">
+    <a href=".." title="Trainee Dados - Pi Júnior" class="md-header__button md-logo" aria-label="Trainee Dados - Pi Júnior" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Trainee Dados - Pi Júnior
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Intervalos de Confiança
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Buscar" placeholder="Buscar" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Pesquisar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpar" aria-label="Limpar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando busca
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Pijunior-TRAINEE/trainee-dados.git" title="Ir para repositório" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    trainee-dados
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegação" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Trainee Dados - Pi Júnior" class="md-nav__button md-logo" aria-label="Trainee Dados - Pi Júnior" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Trainee Dados - Pi Júnior
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Pijunior-TRAINEE/trainee-dados.git" title="Ir para repositório" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    trainee-dados
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Início
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fundamentos de Ciência de Dados
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Fundamentos de Ciência de Dados
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-introducao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introdução à Ciência de Dados
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-pandas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pandas: manipulação, limpeza e filtragem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-visualizacao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visualização de Dados
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-probabilidade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fundamentos de Probabilidade
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-amostragem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Amostragem e Distribuições
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Intervalos de Confiança
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Intervalos de Confiança
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-apresentacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Apresentação
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-o-que-e-um-intervalo-de-confianca" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. O que é um intervalo de confiança?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-nivel-de-confianca" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Nível de confiança
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-estimativa-pontual-e-margem-de-erro" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Estimativa pontual e margem de erro
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-intervalo-de-confianca-para-uma-media" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Intervalo de confiança para uma média
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Intervalo de confiança para uma média">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-exemplo-empresarial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Exemplo empresarial
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-fatores-que-influenciam-o-intervalo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Fatores que influenciam o intervalo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-calculando-intervalos-com-python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Calculando intervalos com Python
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-intervalo-de-confianca-para-uma-proporcao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Intervalo de confiança para uma proporção
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-cuidados-na-interpretacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Cuidados na interpretação
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-aplicacao-na-pi-junior" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Aplicação na Pi Júnior
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-exercicio-de-fixacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Exercício de fixação
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Checklist
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#referencias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Referências
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-testes-hipotese-pvalor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testes de Hipótese e P-valor
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../desafio-campanha-comercial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Desafio: campanha comercial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-apresentacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Apresentação
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-o-que-e-um-intervalo-de-confianca" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. O que é um intervalo de confiança?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-nivel-de-confianca" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Nível de confiança
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-estimativa-pontual-e-margem-de-erro" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Estimativa pontual e margem de erro
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-intervalo-de-confianca-para-uma-media" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Intervalo de confiança para uma média
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Intervalo de confiança para uma média">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-exemplo-empresarial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Exemplo empresarial
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-fatores-que-influenciam-o-intervalo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Fatores que influenciam o intervalo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-calculando-intervalos-com-python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Calculando intervalos com Python
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-intervalo-de-confianca-para-uma-proporcao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Intervalo de confiança para uma proporção
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-cuidados-na-interpretacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Cuidados na interpretação
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-aplicacao-na-pi-junior" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Aplicação na Pi Júnior
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-exercicio-de-fixacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Exercício de fixação
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Checklist
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#referencias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Referências
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="06-intervalos-de-confianca">06. Intervalos de Confiança<a class="headerlink" href="#06-intervalos-de-confianca" title="Permanent link">&para;</a></h1>
+<div class="admonition info">
+<p class="admonition-title">Para quem é este capítulo</p>
+<p>Para trainees da Pi Júnior que concluíram o <a href="../05-amostragem/">capítulo 05</a>, especialmente os conceitos de
+amostra e erro-padrão.</p>
+<p><strong>Tempo estimado:</strong> de 1 h 30 a 2 h (leitura e exercício).</p>
+</div>
+<p><strong>Ao final, você será capaz de:</strong></p>
+<ul>
+<li>explicar o que é um intervalo de confiança;</li>
+<li>interpretar corretamente o nível de confiança;</li>
+<li>calcular o intervalo de confiança para uma média e para uma proporção;</li>
+<li>identificar o que torna um intervalo mais largo ou mais estreito;</li>
+<li>comunicar a incerteza de uma estimativa a um gestor.</li>
+</ul>
+<hr />
+<h2 id="1-apresentacao">1. Apresentação<a class="headerlink" href="#1-apresentacao" title="Permanent link">&para;</a></h2>
+<p>Ao trabalhar com amostras, raramente conhecemos exatamente o valor de uma característica da população.</p>
+<p>Imagine que uma empresa quer descobrir o nível médio de satisfação de seus clientes. Após selecionar uma amostra,
+encontramos uma média de 8,2 pontos.</p>
+<p>Seria incorreto afirmar que a satisfação média de <strong>todos</strong> os clientes é exatamente 8,2. A estimativa vem de uma
+amostra e está sujeita à variabilidade amostral.</p>
+<p>Os <strong>intervalos de confiança</strong> permitem expressar essa incerteza por meio de uma faixa de valores plausíveis para
+um parâmetro populacional.</p>
+<hr />
+<h2 id="2-o-que-e-um-intervalo-de-confianca">2. O que é um intervalo de confiança?<a class="headerlink" href="#2-o-que-e-um-intervalo-de-confianca" title="Permanent link">&para;</a></h2>
+<p>É uma estimativa intervalar construída a partir de dados amostrais, por um procedimento que possui determinada
+cobertura de longo prazo.</p>
+<p>Em vez de apresentar somente uma estimativa pontual, apresentamos um limite inferior e um limite superior.</p>
+<div class="admonition note">
+<p class="admonition-title">Exemplo</p>
+<ul>
+<li>Média amostral: 8,2</li>
+<li>Limite inferior: 7,9</li>
+<li>Limite superior: 8,5</li>
+</ul>
+</div>
+<div class="arithmatex">\[
+IC=[7{,}9;\ 8{,}5]
+\]</div>
+<p>Assim, o leitor vê a estimativa e também a sua incerteza.</p>
+<hr />
+<h2 id="3-nivel-de-confianca">3. Nível de confiança<a class="headerlink" href="#3-nivel-de-confianca" title="Permanent link">&para;</a></h2>
+<p>Um dos níveis mais utilizados é o de <strong>95%</strong>.</p>
+<p>Na interpretação frequentista, se repetíssemos muitas vezes o procedimento de amostragem e construção dos
+intervalos, aproximadamente 95% dos intervalos produzidos conteriam o verdadeiro parâmetro, desde que os
+pressupostos do método fossem atendidos.</p>
+<div class="admonition warning">
+<p class="admonition-title">Interpretação equivocada comum</p>
+<p>Isso <strong>não</strong> significa que há 95% de probabilidade de o parâmetro estar dentro de um intervalo específico já
+calculado.</p>
+</div>
+<hr />
+<h2 id="4-estimativa-pontual-e-margem-de-erro">4. Estimativa pontual e margem de erro<a class="headerlink" href="#4-estimativa-pontual-e-margem-de-erro" title="Permanent link">&para;</a></h2>
+<p>A estrutura geral de um intervalo é:</p>
+<div class="arithmatex">\[
+IC=\text{Estimativa}\pm\text{Margem de erro}
+\]</div>
+<p>Nos procedimentos simétricos mais comuns, a <strong>margem de erro</strong> é a distância entre a estimativa central e cada
+limite. Ela depende principalmente de:</p>
+<ul>
+<li>variabilidade dos dados;</li>
+<li>tamanho da amostra;</li>
+<li>nível de confiança;</li>
+<li>método estatístico utilizado.</li>
+</ul>
+<p>Quanto menor a incerteza da estimativa, mais estreito tende a ser o intervalo.</p>
+<hr />
+<h2 id="5-intervalo-de-confianca-para-uma-media">5. Intervalo de confiança para uma média<a class="headerlink" href="#5-intervalo-de-confianca-para-uma-media" title="Permanent link">&para;</a></h2>
+<p>Quando o desvio-padrão populacional é desconhecido, é comum usar o intervalo baseado na <strong>distribuição t de
+Student</strong>:</p>
+<div class="arithmatex">\[
+IC=\bar{x}\pm t_{\alpha/2,\,n-1}\,\frac{s}{\sqrt{n}}
+\]</div>
+<p>Em que:</p>
+<ul>
+<li><span class="arithmatex">\(\bar{x}\)</span>: média amostral;</li>
+<li><span class="arithmatex">\(t_{\alpha/2,\,n-1}\)</span>: valor crítico da distribuição t;</li>
+<li><span class="arithmatex">\(s\)</span>: desvio-padrão amostral;</li>
+<li><span class="arithmatex">\(n\)</span>: tamanho da amostra.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Pressupostos</p>
+<p>O procedimento pressupõe observações independentes e condições adequadas para usar a distribuição t. Em
+amostras pequenas, avalie com atenção a distribuição dos dados e os valores extremos.</p>
+</div>
+<h3 id="51-exemplo-empresarial">5.1 Exemplo empresarial<a class="headerlink" href="#51-exemplo-empresarial" title="Permanent link">&para;</a></h3>
+<p>Uma empresa selecionou 36 clientes para avaliar a satisfação com um serviço: média 8,0, desvio-padrão 1,5 e
+nível de confiança de 95%.</p>
+<p><strong>Erro-padrão:</strong></p>
+<div class="arithmatex">\[
+EP=\frac{1{,}5}{\sqrt{36}}=0{,}25
+\]</div>
+<p><strong>Margem de erro</strong> (com 35 graus de liberdade, o valor crítico bilateral é aproximadamente 2,030):</p>
+<div class="arithmatex">\[
+ME=2{,}030\times0{,}25\approx0{,}508
+\]</div>
+<p><strong>Intervalo:</strong></p>
+<div class="arithmatex">\[
+IC=8{,}0\pm0{,}508\approx[7{,}49;\ 8{,}51]
+\]</div>
+<p>O resultado comunica uma estimativa intervalar da satisfação média da população de clientes.</p>
+<hr />
+<h2 id="6-fatores-que-influenciam-o-intervalo">6. Fatores que influenciam o intervalo<a class="headerlink" href="#6-fatores-que-influenciam-o-intervalo" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Fator</th>
+<th>Efeito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tamanho da amostra</strong></td>
+<td>Em condições semelhantes, aumentá-lo reduz o erro-padrão e tende a estreitar o intervalo.</td>
+</tr>
+<tr>
+<td><strong>Variabilidade dos dados</strong></td>
+<td>Quanto maior a dispersão, maior tende a ser a incerteza.</td>
+</tr>
+<tr>
+<td><strong>Nível de confiança</strong></td>
+<td>Aumentá-lo geralmente alarga o intervalo.</td>
+</tr>
+</tbody>
+</table>
+<p>Com os mesmos dados e o mesmo procedimento, um intervalo de 99% tende a ser mais amplo que um de 95%, porque
+buscamos maior cobertura de longo prazo.</p>
+<hr />
+<h2 id="7-calculando-intervalos-com-python">7. Calculando intervalos com Python<a class="headerlink" href="#7-calculando-intervalos-com-python" title="Permanent link">&para;</a></h2>
+<p>Podemos usar a biblioteca <strong>SciPy</strong>:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy</span><span class="w"> </span><span class="kn">import</span> <span class="n">stats</span>
+
+<span class="n">dados</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span>
+    <span class="mi">8</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span>
+    <span class="mi">9</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span>
+    <span class="mi">8</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span>
+<span class="p">])</span>
+
+<span class="n">media</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">dados</span><span class="p">)</span>
+<span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">dados</span><span class="p">)</span>
+<span class="n">desvio</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">dados</span><span class="p">,</span> <span class="n">ddof</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">erro_padrao</span> <span class="o">=</span> <span class="n">desvio</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+
+<span class="n">ic</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="n">t</span><span class="o">.</span><span class="n">interval</span><span class="p">(</span>
+    <span class="n">confidence</span><span class="o">=</span><span class="mf">0.95</span><span class="p">,</span>
+    <span class="n">df</span><span class="o">=</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span>
+    <span class="n">loc</span><span class="o">=</span><span class="n">media</span><span class="p">,</span>
+    <span class="n">scale</span><span class="o">=</span><span class="n">erro_padrao</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Média:"</span><span class="p">,</span> <span class="n">media</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Intervalo de confiança:"</span><span class="p">,</span> <span class="n">ic</span><span class="p">)</span>
+</code></pre></div>
+<p>O parâmetro <code>ddof=1</code> calcula o desvio-padrão <strong>amostral</strong>. O resultado apresenta os limites inferior e superior.</p>
+<div class="admonition tip">
+<p class="admonition-title">O software não decide por você</p>
+<p>Ele executa os cálculos, mas a escolha do procedimento e a interpretação são responsabilidade do analista.</p>
+</div>
+<hr />
+<h2 id="8-intervalo-de-confianca-para-uma-proporcao">8. Intervalo de confiança para uma proporção<a class="headerlink" href="#8-intervalo-de-confianca-para-uma-proporcao" title="Permanent link">&para;</a></h2>
+<p>Uma empresa pesquisou 200 clientes e 160 demonstraram satisfação. A proporção amostral é:</p>
+<div class="arithmatex">\[
+\hat{p}=\frac{160}{200}=0{,}8
+\]</div>
+<p>Ou seja, 80% dos participantes.</p>
+<p>Uma <strong>aproximação normal</strong>, sob condições apropriadas, tem a estrutura:</p>
+<div class="arithmatex">\[
+IC=\hat{p}\pm z_{\alpha/2}\sqrt{\frac{\hat{p}(1-\hat{p})}{n}}
+\]</div>
+<p>Essa aproximação pode ter desempenho inadequado em amostras pequenas ou quando a proporção está muito próxima de
+zero ou um. Nesses casos, métodos como o <strong>intervalo de Wilson</strong> são preferíveis.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">statsmodels.stats.proportion</span><span class="w"> </span><span class="kn">import</span> <span class="n">proportion_confint</span>
+
+<span class="n">sucessos</span> <span class="o">=</span> <span class="mi">160</span>
+<span class="n">total</span> <span class="o">=</span> <span class="mi">200</span>
+
+<span class="n">ic</span> <span class="o">=</span> <span class="n">proportion_confint</span><span class="p">(</span>
+    <span class="n">count</span><span class="o">=</span><span class="n">sucessos</span><span class="p">,</span>
+    <span class="n">nobs</span><span class="o">=</span><span class="n">total</span><span class="p">,</span>
+    <span class="n">alpha</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span>
+    <span class="n">method</span><span class="o">=</span><span class="s2">"wilson"</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">ic</span><span class="p">)</span>  <span class="c1"># aproximadamente (0.739, 0.850)</span>
+</code></pre></div>
+<hr />
+<h2 id="9-cuidados-na-interpretacao">9. Cuidados na interpretação<a class="headerlink" href="#9-cuidados-na-interpretacao" title="Permanent link">&para;</a></h2>
+<p>Um intervalo de confiança <strong>não corrige</strong> problemas na coleta. Com viés de seleção, o intervalo pode estar
+matematicamente correto dentro do modelo e ainda não representar a população desejada.</p>
+<div class="admonition warning">
+<p class="admonition-title">Intervalo estreito não garante qualidade</p>
+<p>Uma estimativa pode ser muito precisa e, ainda assim, estar sistematicamente distante do verdadeiro parâmetro.</p>
+</div>
+<p>Considere sempre:</p>
+<ul>
+<li>como a amostra foi selecionada;</li>
+<li>se há observações dependentes;</li>
+<li>se os pressupostos do método foram atendidos;</li>
+<li>qual população está sendo representada;</li>
+<li>se o procedimento usado foi o adequado.</li>
+</ul>
+<hr />
+<h2 id="10-aplicacao-na-pi-junior">10. Aplicação na Pi Júnior<a class="headerlink" href="#10-aplicacao-na-pi-junior" title="Permanent link">&para;</a></h2>
+<p>Em uma pesquisa de satisfação, o relatório final não deveria apresentar somente a média. Uma entrega mais
+completa pode conter:</p>
+<ul>
+<li>média das respostas;</li>
+<li>quantidade de participantes;</li>
+<li>método de amostragem;</li>
+<li>intervalo de confiança;</li>
+<li>distribuição das avaliações;</li>
+<li>limitações da pesquisa;</li>
+<li>recomendações para a empresa.</li>
+</ul>
+<p>Assim o cliente compreende o resultado observado <strong>e</strong> a incerteza da estimativa.</p>
+<hr />
+<h2 id="11-exercicio-de-fixacao">11. Exercício de fixação<a class="headerlink" href="#11-exercicio-de-fixacao" title="Permanent link">&para;</a></h2>
+<div class="admonition question">
+<p class="admonition-title">Desafio: estimando a satisfação dos clientes</p>
+<p>Uma empresa pesquisou 80 clientes selecionados para avaliar a qualidade do atendimento.</p>
+</div>
+<p><strong>Com as respostas recebidas:</strong></p>
+<ol>
+<li>Calcule a média das avaliações.</li>
+<li>Calcule o desvio-padrão amostral.</li>
+<li>Calcule o erro-padrão.</li>
+<li>Construa um intervalo de confiança de 95%.</li>
+<li>Construa um intervalo de confiança de 99%.</li>
+<li>Compare a amplitude dos intervalos.</li>
+<li>Explique o significado dos resultados para o gestor.</li>
+</ol>
+<p><strong>Base de respostas:</strong> [PREENCHER: arquivo com as 80 avaliações]</p>
+<div class="admonition success">
+<p class="admonition-title">Entregável esperado</p>
+<p>Um <strong>notebook Jupyter (<code>.ipynb</code>)</strong> que <strong>você cria do zero</strong>, com os cálculos, a interpretação dos
+resultados e uma breve recomendação empresarial.</p>
+<p>Salve em <code>entregas/&lt;seu-nome&gt;/capitulo-06/src/</code> (veja <a href="../">como entregar os exercícios</a>).</p>
+</div>
+<hr />
+<h2 id="12-checklist">12. Checklist<a class="headerlink" href="#12-checklist" title="Permanent link">&para;</a></h2>
+<p>Marque o que você já consegue fazer:</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Explico o que um intervalo de confiança comunica.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Interpreto "95% de confiança" sem tratá-lo como probabilidade do parâmetro.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Calculo o intervalo para uma média usando a distribuição t.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Sei quando preferir o intervalo de Wilson para uma proporção.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Explico o efeito do tamanho da amostra, da variabilidade e do nível de confiança.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Reconheço que o intervalo não corrige uma coleta enviesada.</li>
+</ul>
+<hr />
+<h2 id="referencias">Referências<a class="headerlink" href="#referencias" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Recurso</th>
+<th>Tipo</th>
+<th>Idioma</th>
+<th>Para quê</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://openstax.org/books/introductory-statistics/pages/8-introduction">OpenStax: Confidence Intervals</a></td>
+<td>Livro didático aberto</td>
+<td>en</td>
+<td>Intervalos para médias e proporções.</td>
+</tr>
+<tr>
+<td><a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.t.html">SciPy: scipy.stats.t</a></td>
+<td>Documentação oficial</td>
+<td>en</td>
+<td>Distribuição t e o método <code>interval</code>.</td>
+</tr>
+<tr>
+<td><a href="https://www.statsmodels.org/v0.13.5/generated/statsmodels.stats.proportion.proportion_confint.html">statsmodels: proportion_confint (v0.13.5)</a></td>
+<td>Documentação oficial</td>
+<td>en</td>
+<td>Intervalos para proporções, incluindo Wilson.</td>
+</tr>
+</tbody>
+</table>
+<p><em>Links verificados em: 03/12/2026</em></p>
+<p><strong>Capítulo anterior:</strong> <a href="../05-amostragem/">05. Amostragem e distribuições</a></p>
+<p><strong>Próximo capítulo:</strong> <a href="../07-testes-hipotese-pvalor/">07. Testes de hipótese e p-valor</a></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Voltar para o topo
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Equipe de Projetos — Pi Júnior UFMG
+
+    </div>
+  
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://pijunior-ufmg.github.io/pi-lib/" target="_blank" rel="noopener" title="Pi-Lib (Base de Conhecimento)" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M384 512H96c-53 0-96-43-96-96V96C0 43 43 0 96 0h304c26.5 0 48 21.5 48 48v288c0 20.9-13.4 38.7-32 45.3V448c17.7 0 32 14.3 32 32s-14.3 32-32 32zM96 384c-17.7 0-32 14.3-32 32s14.3 32 32 32h256v-64zm32-232c0 13.3 10.7 24 24 24h176c13.3 0 24-10.7 24-24s-10.7-24-24-24H152c-13.3 0-24 10.7-24 24m24 72c-13.3 0-24 10.7-24 24s10.7 24 24 24h176c13.3 0 24-10.7 24-24s-10.7-24-24-24z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://www.pijunior.com.br/" target="_blank" rel="noopener" title="Site Oficial Pi Júnior" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://www.instagram.com/pijunior_/" target="_blank" rel="noopener" title="Instagram @pijunior_" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M224.3 141a115 115 0 1 0-.6 230 115 115 0 1 0 .6-230m-.6 40.4a74.6 74.6 0 1 1 .6 149.2 74.6 74.6 0 1 1-.6-149.2m93.4-45.1a26.8 26.8 0 1 1 53.6 0 26.8 26.8 0 1 1-53.6 0m129.7 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8M399 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="mailto:projetos@pijunior.com.br" target="_blank" rel="noopener" title="E-mail de contato" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4l208 156a48 48 0 0 0 57.6 0l208-156c12.1-9.1 19.2-23.3 19.2-38.4 0-26.5-21.5-48-48-48zM0 196v188c0 35.3 28.7 64 64 64h384c35.3 0 64-28.7 64-64V196L313.6 344.8c-34.1 25.6-81.1 25.6-115.2 0z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "mais 1 nesta p\u00e1gina", "search.result.more.other": "# mais nesta p\u00e1gina", "search.result.none": "Nenhum documento encontrado", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
