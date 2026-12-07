@@ -272,7 +272,10 @@ Assim o cliente compreende o resultado observado **e** a incerteza da estimativa
 **Base de respostas:** [PREENCHER: arquivo com as 80 avaliações]
 
 !!! success "Entregável esperado"
-    Notebook Jupyter com os cálculos, a interpretação dos resultados e uma breve recomendação empresarial.
+    Um **notebook Jupyter (`.ipynb`)** que **você cria do zero**, com os cálculos, a interpretação dos
+    resultados e uma breve recomendação empresarial.
+
+    Salve em `entregas/<seu-nome>/capitulo-06/src/` (veja [como entregar os exercícios](index.md)).
 
 ---
 

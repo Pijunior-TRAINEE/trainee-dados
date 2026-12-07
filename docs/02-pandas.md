@@ -8,7 +8,7 @@
 
 **Ao final, você será capaz de:**
 
-- carregar arquivos CSV e Excel em um `DataFrame` e inspecioná-los;
+- carregar arquivos tabulares, como CSV, em um `DataFrame` e inspecioná-los;
 - identificar valores ausentes e registros duplicados;
 - escolher e justificar uma estratégia de tratamento para cada problema;
 - filtrar, selecionar, ordenar e agrupar dados;
@@ -19,12 +19,12 @@
     Instale as bibliotecas no seu ambiente virtual (veja o módulo de Fundamentos de Python):
 
     ```bash
-    pip install pandas openpyxl jupyter
+    pip install pandas jupyter
     ```
 
-    O `openpyxl` é necessário para ler arquivos `.xlsx`. Você pode executar os exemplos em um **notebook
-    Jupyter** (inclusive dentro do VS Code). Usuários de Windows podem seguir o guia
-    [WSL no Windows](../ferramentas/wsl-windows.md) para montar um ambiente Linux integrado.
+    Você pode executar os exemplos em um **notebook Jupyter** (inclusive dentro do VS Code). No trainee
+    trabalhamos com **CSV**; se precisar ler planilhas `.xlsx`, instale também o `openpyxl` (`pip install
+    openpyxl`) e use a mesma lógica de `read_*`.
 
 ---
 
@@ -49,7 +49,7 @@ Pandas é uma biblioteca Python desenvolvida para facilitar a manipulação e a 
 Sua utilização é especialmente comum quando trabalhamos com:
 
 - arquivos CSV;
-- planilhas Excel;
+- planilhas (`.xlsx`, com a biblioteca `openpyxl`);
 - tabelas de bancos de dados;
 - arquivos JSON;
 - conjuntos de dados organizados em linhas e colunas.
@@ -99,14 +99,12 @@ Uma das primeiras atividades de um projeto é carregar os dados para o ambiente 
 Para arquivos CSV:
 
 ```python
-df = pd.read_csv("vendas.csv")
+df = pd.read_csv("data/vendas.csv")
 ```
 
-Para arquivos Excel:
-
-```python
-df = pd.read_excel("vendas.xlsx")
-```
+No trainee usamos **CSV** como formato padrão. Se o cliente enviar uma planilha `.xlsx`, o processo é o
+mesmo: a biblioteca `openpyxl` habilita a leitura, mas o foco é a **lógica de trabalhar com dados** (inspeção,
+limpeza e transformação), não o formato do arquivo.
 
 É importante verificar se o arquivo foi carregado corretamente:
 
@@ -407,6 +405,7 @@ relatórios posteriores**.
 ## 13. Desafio: preparação de uma base comercial
 
 Uma empresa disponibilizou um arquivo contendo registros de vendas, mas a base apresenta inconsistências.
+A base de trabalho está em [`data/vendas.csv`](https://github.com/Pijunior-TRAINEE/trainee-dados/blob/main/data/vendas.csv) deste repositório.
 
 **O trainee deverá:**
 
@@ -431,8 +430,12 @@ df_tratado.to_csv(
 ```
 
 !!! success "Entregável esperado"
-    **Notebook Jupyter** contendo os códigos utilizados, as justificativas das transformações e uma breve
-    explicação sobre como a qualidade dos dados influencia a confiabilidade de um dashboard empresarial.
+    Um **notebook Jupyter (`.ipynb`)** que **você cria do zero** — não há notebook pronto para baixar. Ele deve
+    conter os códigos utilizados, as justificativas das transformações e uma breve explicação sobre como a
+    qualidade dos dados influencia a confiabilidade de um dashboard empresarial.
+
+    Salve em `entregas/<seu-nome>/capitulo-02/src/` junto com a base tratada exportada (em `entregaveis/`, se
+    desejar) — veja [como entregar os exercícios](index.md).
 
 ---
 
@@ -440,7 +443,7 @@ df_tratado.to_csv(
 
 Marque o que você já consegue fazer:
 
-- [ ] Importo um CSV ou Excel e confiro se foi carregado corretamente (`head`, `shape`, `dtypes`, `info`).
+- [ ] Importo um arquivo tabular (CSV) e confiro se foi carregado corretamente (`head`, `shape`, `dtypes`, `info`).
 - [ ] Identifico valores ausentes com `isnull().sum()`.
 - [ ] Escolho uma estratégia para os ausentes e **justifico** a escolha.
 - [ ] Identifico duplicatas sabendo o que identifica unicamente cada registro.
@@ -458,7 +461,7 @@ Marque o que você já consegue fazer:
 | [pandas: User Guide](https://pandas.pydata.org/docs/user_guide/) | Documentação oficial | en | Estruturas de dados, leitura de arquivos, seleção, valores ausentes, duplicatas e agrupamentos. Comece pelo guia **10 minutes to pandas**. |
 | [Harvard CS109: Data Science](https://github.com/cs109) | Curso universitário (materiais abertos) | en | Organização do fluxo de preparação de dados em projetos de Ciência de Dados. |
 
-*Links verificados em: [PREENCHER: dia/mês/ano]*
+*Links verificados em: [06/12/2026]*
 
 **Capítulo anterior:** [01. Introdução à Ciência de Dados](01-introducao.md)
 **Próximo capítulo:** [03. Visualização de dados](03-visualizacao.md)

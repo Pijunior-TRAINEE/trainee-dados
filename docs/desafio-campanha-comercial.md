@@ -89,7 +89,9 @@ desafio-campanha-comercial/
 └── requirements.txt
 ```
 
-O arquivo `leads_campanha.csv` será disponibilizado pela organização do trainee.
+A base `leads_campanha.csv` já está disponível em [`data/leads_campanha.csv`](https://github.com/Pijunior-TRAINEE/trainee-dados/blob/main/data/leads_campanha.csv) deste
+repositório. Copie o arquivo para a pasta `data/` da sua entrega (estrutura acima) e **não o modifique**: todo o
+tratamento deve acontecer em um DataFrame separado.
 
 !!! warning "Preserve a base original"
     **Não altere o arquivo original.** Faça a limpeza em um DataFrame separado e preserve a base bruta.
@@ -115,7 +117,13 @@ A base contém as seguintes colunas:
 
 Carregue o arquivo em um DataFrame e faça uma inspeção inicial.
 
-- **2.1.** Importe as bibliotecas necessárias e carregue o arquivo CSV.
+- **2.1.** Importe as bibliotecas necessárias e carregue o arquivo CSV:
+
+    ```python
+    import pandas as pd
+
+    df = pd.read_csv("data/leads_campanha.csv")
+    ```
 - **2.2.** Exiba as primeiras linhas, as dimensões da base, os nomes das colunas e os tipos de dados.
 - **2.3.** Identifique quantos registros existem e quantos valores não nulos há em cada coluna.
 - **2.4.** Calcule a quantidade e a proporção de valores ausentes por coluna.
@@ -379,6 +387,13 @@ A entrega deverá conter:
    dos principais resultados.
 4. **Reprodutibilidade:** registro das bibliotecas utilizadas e das sementes aleatórias adotadas nas
    simulações.
+
+!!! info "Onde entregar e autonomia"
+    O notebook é **criado por você** — não há um arquivo pronto para baixar. Organize as células como preferir,
+    desde que o raciocínio fique documentado. Entregue todo o projeto (notebook, relatório e README) dentro de
+    `entregas/<seu-nome>/desafio/`, executando o notebook a partir da raiz dessa pasta (para que o caminho
+    `data/leads_campanha.csv` funcione). Veja [como entregar os exercícios](index.md) e o fluxo de Fork + Pull
+    Request no `README.md` do repositório.
 
 ### 11.1 Orientação para o relatório executivo
 

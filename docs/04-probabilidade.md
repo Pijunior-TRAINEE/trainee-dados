@@ -324,7 +324,10 @@ A probabilidade ajuda a organizar o raciocínio sobre incerteza, mas suas conclu
     **Base de dados:** não é necessária. O exercício utiliza simulação computacional.
 
 !!! success "Entregável esperado"
-    Notebook Jupyter contendo a definição do problema, os cálculos, a simulação em Python, visualizações dos resultados e uma interpretação escrita em linguagem acessível.
+    Um **notebook Jupyter (`.ipynb`)** que **você cria do zero**, contendo a definição do problema, os cálculos,
+    a simulação em Python, visualizações dos resultados e uma interpretação escrita em linguagem acessível.
+
+    Salve em `entregas/<seu-nome>/capitulo-04/src/` (veja [como entregar os exercícios](index.md)).
 
 ---
 

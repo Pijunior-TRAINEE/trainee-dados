@@ -16,12 +16,55 @@ Este módulo apresenta conceitos e ferramentas para transformar dados em anális
 | 06 | [Intervalos de Confiança](06-intervalos-confianca.md) | Estimativas e quantificação da incerteza. |
 | 07 | [Testes de Hipótese e P-valor](07-testes-hipotese-pvalor.md) | Hipóteses, significância estatística e interpretação de evidências. |
 
+Ao final da trilha, há um **[desafio integrador](desafio-campanha-comercial.md)** que reúne todos os capítulos em uma análise completa.
+
+## Bases de dados
+
+As bases usadas nos exemplos e no desafio vivem em [`data/`](https://github.com/Pijunior-TRAINEE/trainee-dados/tree/main/data) e já acompanham o repositório:
+
+- `vendas.csv` — base comercial do capítulo 02 (Pandas);
+- `leads_campanha.csv` — base do desafio integrador.
+
 ## Como utilizar os materiais
 
 1. Leia os capítulos na ordem proposta.
 2. Execute os exemplos de código em um ambiente Python compatível.
 3. Realize os exercícios e registre as interpretações, não apenas os resultados numéricos.
 4. Sempre relacione as análises a uma pergunta de negócio ou a um problema que poderia surgir em um projeto de consultoria.
+
+## Como entregar os exercícios (notebooks)
+
+Todos os exercícios deste trainee são entregues como um **notebook Jupyter (`.ipynb`)**. **Não existe notebook
+pronto para baixar:** você tem autonomia para **criar o seu próprio notebook**, organizar as células como
+preferir e documentar o raciocínio — não apenas o resultado final. O notebook precisa executar do início ao fim.
+
+Cada exercício tem a sua própria pasta dentro de `entregas/`, no seu fork do repositório:
+
+```text
+entregas/<seu-nome>/
+├── capitulo-01/
+│   ├── src/<seu-notebook>.ipynb   # o notebook do exercício (você cria)
+│   ├── docs/nota-m01.md           # reflexão escrita (recomendado)
+│   └── entregaveis/               # gráficos exportados, relatórios, prints ou exports
+├── capitulo-02/
+│   └── ...
+├── capitulo-07/
+│   └── ...
+└── desafio/
+    ├── notebooks/analise_campanha.ipynb
+    ├── reports/relatorio_executivo.pdf
+    └── README.md
+```
+
+- Crie a pasta `capitulo-XX/` correspondente ao exercício (o `desafio/` para o desafio integrador). O nome do
+  arquivo do notebook é escolha sua (ex.: `analise.ipynb`).
+- O notebook vai em `src/`; evidências adicionais (imagens, CSVs exportados, PDFs) vão em `entregaveis/`.
+- **Nunca edite** os arquivos de `docs/` nem as bases originais em `data/`.
+- Para o passo a passo de Fork, commit e Pull Request, consulte o `README.md` do repositório.
+
+!!! tip "Preparando o ambiente"
+    Você vai precisar de Python com `pandas`, `numpy`, `matplotlib`, `seaborn`, `scipy` e `jupyter`. O
+    [capítulo 02](02-pandas.md) mostra como preparar o ambiente com o `pip`.
 
 ## Pré-requisitos
 
@@ -33,4 +76,4 @@ Os exemplos procuram aproximar os conceitos de situações de consultoria, como 
 
 ---
 
-**Observação:** os notebooks práticos serão incorporados a esta seção à medida que forem desenvolvidos e validados.
+**Observação:** os notebooks de cada exercício são produzidos por você e entregues em `entregas/`, conforme a seção [Como entregar os exercícios](#como-entregar-os-exercicios-notebooks).
