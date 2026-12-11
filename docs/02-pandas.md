@@ -16,14 +16,14 @@
 - aplicar boas práticas de rastreabilidade ao tratar uma base.
 
 !!! tip "Antes de começar: preparação do ambiente"
-    Instale as bibliotecas no seu ambiente virtual (veja o módulo de Fundamentos de Python):
+    Prepare o ambiente com o `uv` (veja [Ambientes virtuais Python e uv](https://pijunior-ufmg.github.io/pi-lib/tools/python-uv/)), dentro da pasta do seu módulo:
 
     ```bash
-    pip install pandas jupyter
+    uv add pandas jupyter
     ```
 
     Você pode executar os exemplos em um **notebook Jupyter** (inclusive dentro do VS Code). No trainee
-    trabalhamos com **CSV**; se precisar ler planilhas `.xlsx`, instale também o `openpyxl` (`pip install
+    trabalhamos com **CSV**; se precisar ler planilhas `.xlsx`, instale também o `openpyxl` (`uv add
     openpyxl`) e use a mesma lógica de `read_*`.
 
 ---
@@ -434,7 +434,7 @@ df_tratado.to_csv(
     conter os códigos utilizados, as justificativas das transformações e uma breve explicação sobre como a
     qualidade dos dados influencia a confiabilidade de um dashboard empresarial.
 
-    Salve em `entregas/<seu-nome>/capitulo-02/src/` junto com a base tratada exportada (em `entregaveis/`, se
+    Salve em `entregas/<seu-nome>/dados/modulo-02/src/` junto com a base tratada exportada (em `entregaveis/`, se
     desejar) — veja [como entregar os exercícios](index.md).
 
 ---

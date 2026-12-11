@@ -269,13 +269,13 @@ Assim o cliente compreende o resultado observado **e** a incerteza da estimativa
 6. Compare a amplitude dos intervalos.
 7. Explique o significado dos resultados para o gestor.
 
-**Base de respostas:** [PREENCHER: arquivo com as 80 avaliações]
+**Base de respostas:** [`data/avaliacoes_atendimento.csv`](https://github.com/Pijunior-TRAINEE/trainee-dados/blob/main/data/avaliacoes_atendimento.csv) (colunas `cliente_id` e `nota`, de 0 a 10).
 
 !!! success "Entregável esperado"
     Um **notebook Jupyter (`.ipynb`)** que **você cria do zero**, com os cálculos, a interpretação dos
     resultados e uma breve recomendação empresarial.
 
-    Salve em `entregas/<seu-nome>/capitulo-06/src/` (veja [como entregar os exercícios](index.md)).
+    Salve em `entregas/<seu-nome>/dados/modulo-06/src/` (veja [como entregar os exercícios](index.md)).
 
 ---
 

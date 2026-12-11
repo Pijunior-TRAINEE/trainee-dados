@@ -78,7 +78,7 @@ Organize seu repositório de maneira que outra pessoa consiga compreender e repr
 estrutura possível é:
 
 ```text
-desafio-campanha-comercial/
+entregas/<seu-nome>/dados/modulo-08/
 ├── data/
 │   └── leads_campanha.csv
 ├── notebooks/
@@ -86,11 +86,12 @@ desafio-campanha-comercial/
 ├── reports/
 │   └── relatorio_executivo.pdf
 ├── README.md
-└── requirements.txt
+├── pyproject.toml
+└── uv.lock
 ```
 
 A base `leads_campanha.csv` já está disponível em [`data/leads_campanha.csv`](https://github.com/Pijunior-TRAINEE/trainee-dados/blob/main/data/leads_campanha.csv) deste
-repositório. Copie o arquivo para a pasta `data/` da sua entrega (estrutura acima) e **não o modifique**: todo o
+repositório. Copie o arquivo para a pasta `data/` da sua entrega (estrutura acima) como cópia da base bruta e **não o modifique**: todo o
 tratamento deve acontecer em um DataFrame separado.
 
 !!! warning "Preserve a base original"
@@ -385,13 +386,13 @@ A entrega deverá conter:
    contendo problema, metodologia resumida, principais resultados, limitações e recomendações.
 3. **`README.md`:** descrição do projeto, instruções de instalação e execução, estrutura dos arquivos e resumo
    dos principais resultados.
-4. **Reprodutibilidade:** registro das bibliotecas utilizadas e das sementes aleatórias adotadas nas
+4. **Reprodutibilidade:** registro das bibliotecas utilizadas (`pyproject.toml` e `uv.lock`) e das sementes aleatórias adotadas nas
    simulações.
 
 !!! info "Onde entregar e autonomia"
     O notebook é **criado por você** — não há um arquivo pronto para baixar. Organize as células como preferir,
     desde que o raciocínio fique documentado. Entregue todo o projeto (notebook, relatório e README) dentro de
-    `entregas/<seu-nome>/desafio/`, executando o notebook a partir da raiz dessa pasta (para que o caminho
+    `entregas/<seu-nome>/dados/modulo-08/`, executando o notebook a partir da raiz dessa pasta (para que o caminho
     `data/leads_campanha.csv` funcione). Veja [como entregar os exercícios](index.md) e o fluxo de Fork + Pull
     Request no `README.md` do repositório.
 

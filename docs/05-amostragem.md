@@ -260,7 +260,7 @@ coleta, será necessário definir:
     Um **notebook Jupyter (`.ipynb`)** que **você cria do zero**, com o planejamento amostral, a justificativa
     metodológica e a análise descritiva dos resultados.
 
-    Salve em `entregas/<seu-nome>/capitulo-05/src/` (veja [como entregar os exercícios](index.md)).
+    Salve em `entregas/<seu-nome>/dados/modulo-05/src/` (veja [como entregar os exercícios](index.md)).
 
 ---
 

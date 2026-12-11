@@ -327,7 +327,7 @@ A probabilidade ajuda a organizar o raciocínio sobre incerteza, mas suas conclu
     Um **notebook Jupyter (`.ipynb`)** que **você cria do zero**, contendo a definição do problema, os cálculos,
     a simulação em Python, visualizações dos resultados e uma interpretação escrita em linguagem acessível.
 
-    Salve em `entregas/<seu-nome>/capitulo-04/src/` (veja [como entregar os exercícios](index.md)).
+    Salve em `entregas/<seu-nome>/dados/modulo-04/src/` (veja [como entregar os exercícios](index.md)).
 
 ---
 
