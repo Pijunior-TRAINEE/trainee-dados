@@ -17,7 +17,7 @@
 
 !!! tip "Antes de começar: preparação do ambiente"
     ```bash
-    pip install matplotlib seaborn
+    uv add matplotlib seaborn
     ```
 
     Os exemplos assumem que você já tem um `DataFrame` chamado `df` (como o do Capítulo 02). Quando um
@@ -264,7 +264,24 @@ uma finalidade e contribuir para responder às necessidades do usuário.
 
 ## 10. Desafio: construção de uma análise visual de vendas
 
-Utilizando uma base comercial, o trainee deverá produzir:
+Utilize a base [`data/vendas.csv`](https://github.com/Pijunior-TRAINEE/trainee-dados/blob/main/data/vendas.csv) (colunas `Cliente`, `Produto`, `Quantidade`, `Valor`, `Regiao` e `Data`). Os exemplos acima usam colunas ilustrativas (`Faturamento`, `Investimento_Marketing`): na base real, crie `Faturamento = Quantidade * Valor` e use `Quantidade` × `Faturamento` no gráfico de dispersão.
+
+!!! warning "Trate a coluna `Valor` antes de multiplicar"
+    Há valores como `R$ 3500` e `150,00` (texto). Padronize-os antes de converter para número, por exemplo:
+
+    ```python
+    df["Valor"] = (
+        df["Valor"].astype(str)
+        .str.replace("R$", "", regex=False)
+        .str.replace(",", ".", regex=False)
+        .str.strip()
+        .astype(float)
+    )
+    ```
+
+    Converta `Data` com `pd.to_datetime` para agrupar por mês. Linhas com `Quantidade` ou `Valor` ausentes devem ser tratadas e justificadas.
+
+Com a base tratada, o trainee deverá produzir:
 
 1. Um **gráfico de barras** para comparar o faturamento por produto.
 2. Um **gráfico de linhas** para demonstrar a evolução mensal.
@@ -283,7 +300,7 @@ Para **cada gráfico**, deverá responder:
     interpretações e uma proposta de indicadores que poderiam compor um dashboard empresarial. Exporte os
     gráficos para `entregaveis/` se quiser.
 
-    Salve em `entregas/<seu-nome>/capitulo-03/src/` (veja [como entregar os exercícios](index.md)).
+    Salve em `entregas/<seu-nome>/dados/modulo-03/src/` (veja [como entregar os exercícios](index.md)).
 
 ---
 

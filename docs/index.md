@@ -38,33 +38,30 @@ Todos os exercícios deste trainee são entregues como um **notebook Jupyter (`.
 pronto para baixar:** você tem autonomia para **criar o seu próprio notebook**, organizar as células como
 preferir e documentar o raciocínio — não apenas o resultado final. O notebook precisa executar do início ao fim.
 
-Cada exercício tem a sua própria pasta dentro de `entregas/`, no seu fork do repositório:
+Cada exercício tem a sua própria pasta dentro de `entregas/`, no seu fork do repositório. Os capítulos 01 a 07
+são os módulos `modulo-01` a `modulo-07`, e o desafio integrador é o `modulo-08`:
 
 ```text
-entregas/<seu-nome>/
-├── capitulo-01/
-│   ├── src/<seu-notebook>.ipynb   # o notebook do exercício (você cria)
-│   ├── docs/nota-m01.md           # reflexão escrita (recomendado)
-│   └── entregaveis/               # gráficos exportados, relatórios, prints ou exports
-├── capitulo-02/
-│   └── ...
-├── capitulo-07/
-│   └── ...
-└── desafio/
-    ├── notebooks/analise_campanha.ipynb
-    ├── reports/relatorio_executivo.pdf
-    └── README.md
+entregas/<seu-nome>/dados/modulo-0X/
+├── src/<seu-notebook>.ipynb   # o notebook do exercício (você cria)
+├── docs/nota-m0X.md           # reflexão escrita (recomendado)
+├── entregaveis/               # gráficos exportados, relatórios, prints ou exports
+├── pyproject.toml             # dependências com uv
+└── README.md                  # como reproduzir
 ```
 
-- Crie a pasta `capitulo-XX/` correspondente ao exercício (o `desafio/` para o desafio integrador). O nome do
-  arquivo do notebook é escolha sua (ex.: `analise.ipynb`).
-- O notebook vai em `src/`; evidências adicionais (imagens, CSVs exportados, PDFs) vão em `entregaveis/`.
-- **Nunca edite** os arquivos de `docs/` nem as bases originais em `data/`.
+- **Branch:** `feat/dados-m0X-<seu-nome>`; **commits e título do PR:** `feat(dados-m0X): descrição curta`.
+- O nome do notebook é escolha sua (ex.: `analise.ipynb`). Evidências adicionais vão em `entregaveis/`.
+- **Nunca edite** os arquivos de `docs/` nem as bases originais em `data/`, e nunca crie `.git` dentro da entrega.
 - Para o passo a passo de Fork, commit e Pull Request, consulte o `README.md` do repositório.
 
 !!! tip "Preparando o ambiente"
-    Você vai precisar de Python com `pandas`, `numpy`, `matplotlib`, `seaborn`, `scipy` e `jupyter`. O
-    [capítulo 02](02-pandas.md) mostra como preparar o ambiente com o `pip`.
+    Dentro da pasta do seu módulo, rode `uv init --bare` e `uv add pandas numpy matplotlib seaborn scipy statsmodels jupyter`.
+    Veja [Ambientes virtuais Python e uv](https://pijunior-ufmg.github.io/pi-lib/tools/python-uv/).
+
+## Material de apoio na Pi lib
+
+[Python: Fundamentos](https://pijunior-ufmg.github.io/pi-lib/fundamentos/python/), [Lógica de Programação](https://pijunior-ufmg.github.io/pi-lib/fundamentos/logica-programacao/) e [Git e GitHub](https://pijunior-ufmg.github.io/pi-lib/tools/git-github/).
 
 ## Pré-requisitos
 
@@ -76,4 +73,4 @@ Os exemplos procuram aproximar os conceitos de situações de consultoria, como 
 
 ---
 
-**Observação:** os notebooks de cada exercício são produzidos por você e entregues em `entregas/`, conforme a seção [Como entregar os exercícios](#como-entregar-os-exercicios-notebooks).
+**Observação:** os notebooks de cada exercício são produzidos por você e entregues em `entregas/`, conforme a seção "Como entregar os exercícios" acima.

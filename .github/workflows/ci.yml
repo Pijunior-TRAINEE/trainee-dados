@@ -3,6 +3,13 @@ name: CI & Deploy GitHub Pages
 on:
   push:
     branches: [main]
+    # Entregas de trainees (entregas/**) não disparam novo deploy do site
+    paths:
+      - "docs/**"
+      - "mkdocs.yml"
+      - "pyproject.toml"
+      - "uv.lock"
+      - ".github/workflows/**"
   pull_request:
     branches: [main]
 

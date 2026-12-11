@@ -201,7 +201,7 @@ A Ciência de Dados pode aparecer em diferentes entregáveis da carta de serviç
     Um **notebook Jupyter (`.ipynb`)** criado por você, com as respostas em células de texto (Markdown),
     demonstrando a compreensão do problema e a relação entre Ciência de Dados e necessidades empresariais.
 
-    Salve em `entregas/<seu-nome>/capitulo-01/src/` (veja [como entregar os exercícios](index.md)).
+    Salve em `entregas/<seu-nome>/dados/modulo-01/src/` (veja [como entregar os exercícios](index.md)).
 
 ---
 

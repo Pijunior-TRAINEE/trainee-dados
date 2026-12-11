@@ -260,7 +260,7 @@ Testes de hipótese podem aparecer em projetos como:
 8. Avalie a magnitude da diferença observada.
 9. Apresente uma conclusão direcionada à gestão.
 
-**Base de tempos:** [PREENCHER: arquivo com os tempos antes e depois]
+**Base de tempos:** [`data/tempos_atendimento.csv`](https://github.com/Pijunior-TRAINEE/trainee-dados/blob/main/data/tempos_atendimento.csv) (colunas `atendente_id`, `tempo_antes_min` e `tempo_depois_min`, em minutos).
 
 !!! tip "Dica para o passo 5"
     O exemplo da seção 9 compara **uma** amostra com um valor de referência. Aqui há dois momentos. Verifique se os
@@ -271,7 +271,7 @@ Testes de hipótese podem aparecer em projetos como:
     Um **notebook Jupyter (`.ipynb`)** que **você cria do zero**, com as hipóteses, os procedimentos
     estatísticos, os resultados e uma interpretação empresarial fundamentada.
 
-    Salve em `entregas/<seu-nome>/capitulo-07/src/` (veja [como entregar os exercícios](index.md)).
+    Salve em `entregas/<seu-nome>/dados/modulo-07/src/` (veja [como entregar os exercícios](index.md)).
 
 ---
 
