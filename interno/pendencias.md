@@ -17,8 +17,11 @@
 ## Trilha de dados
 
 - [ ] Os capítulos ainda **não** seguem o template de módulo (5 seções, frontmatter, pergunta de pesquisa). Decidir: reescrever ou manter como exceção documentada.
-- [ ] Bases `avaliacoes_atendimento.csv` e `tempos_atendimento.csv` foram **geradas sinteticamente** (seed 2026); validar os resultados esperados dos capítulos 06 e 07.
-- [ ] Coluna `Data` adicionada a `vendas.csv`; revisar se os exemplos do capítulo 02 continuam coerentes.
+- [ ] Publicar a seção "Aprofundamento" da Pi lib **antes** desta versão: os capítulos apontam para ela.
+- [ ] Rever o capítulo 04 depois do `poc-streamlit`. O código foi testado com Streamlit 1.68 no Linux (CSV e PostgreSQL); falta testar no WSL, com uma pessoa usando, e decidir sobre publicação do painel.
+- [ ] Cronometrar: 1 + 4 + 4 + 5 + 6 h são estimativas.
+- [ ] Criar o gabarito do desafio.
+- Os capítulos de probabilidade, amostragem, intervalos e testes, e as bases `avaliacoes_atendimento.csv` e `tempos_atendimento.csv`, estão no histórico do Git (antes desta reestruturação). O conteúdo teórico foi para a Pi lib.
 
 ## Decisões a confirmar
 

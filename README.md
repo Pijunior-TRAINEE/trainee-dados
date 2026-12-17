@@ -1,6 +1,6 @@
 # trainee-dados
 
-Material didático (MkDocs, tema Material) e repositório de entregas do Programa de Trainee da diretoria de Projetos da **Pi Júnior UFMG**, trilha de **Ciência de Dados**.
+Material didático (MkDocs, tema Material) e repositório de entregas do Programa de Trainee da diretoria de Projetos da **Pi Júnior UFMG**, trilha de **Dados e painéis**: Pandas, gráficos e Streamlit, em cerca de 20 horas.
 
 Acesse o conteúdo formatado online: **[trainee-dados](https://pijunior-trainee.github.io/trainee-dados/).**
 
@@ -59,17 +59,11 @@ Você **não** deve alterar os arquivos dentro de `docs/` (material didático). 
 > histórico Git, registre-o na nota (saída de `git log --graph --oneline --all`) ou publique o repositório à parte e
 > coloque o link na nota.
 
-> Mapa: capítulos 01 a 07 = `modulo-01` a `modulo-07`; desafio da campanha comercial = `modulo-08`. O ambiente é por módulo (`uv init --bare` e `uv add ...`).
+> Mapa: capítulos 01 a 04 = `modulo-01` a `modulo-04`; desafio da campanha comercial = `modulo-05`. O ambiente é por módulo (`uv init --bare` e `uv add ...`).
 
-### Como a nota é avaliada
+### Como é o retorno
 
-| Critério | Em desenvolvimento | Adequado | Excelente |
-|---|---|---|---|
-| **Funciona** | Não atende aos critérios de pronto | Atende aos critérios de pronto | Atende e trata casos especiais |
-| **Entendimento** | Descreve *o que* fez | Explica *por que* fez | Compara alternativas e justifica |
-| **Pesquisa** | Sem fontes ou fontes fracas | Fontes relevantes citadas | Fontes variadas, comparadas e testadas |
-| **Documentação** | Difícil de reproduzir | Outra pessoa consegue reproduzir | Clara, com erros e aprendizados |
-| **Autonomia** | Dependeu de ajuda para avançar | Pediu ajuda após tentar e registrar | Resolveu sozinho e ajudou outros |
+Não há nota numérica. Quem corrige olha a **completude** da entrega e deixa **comentários** sobre pontos específicos.
 
 ### Rodar a documentação localmente (com uv)
 
@@ -86,7 +80,7 @@ uv run mkdocs build --strict
 
 ### Material de apoio
 
-O conteúdo de base (Git, GitHub, Python, lógica, `uv`, Docker, MkDocs…) fica na [**Pi lib**](https://pijunior-ufmg.github.io/pi-lib/). Cada módulo indica o que ler em "Material de apoio na Pi lib".
+O conteúdo de base (Git, GitHub, Python, lógica, `uv`, Docker, MkDocs…) e os guias de [aprofundamento](https://pijunior-ufmg.github.io/pi-lib/aprofundamento/) ficam na [**Pi lib**](https://pijunior-ufmg.github.io/pi-lib/). Cada módulo indica o que ler em "Material de apoio na Pi lib".
 
 ---
 
@@ -97,7 +91,7 @@ O conteúdo de base (Git, GitHub, Python, lógica, `uv`, Docker, MkDocs…) fica
 ├── .github/                  # Workflows de CI/Pages e template de Pull Request (entregas)
 ├── docs/                     # Material didático publicado no GitHub Pages (não alterar nas entregas)
 │   ├── index.md
-│   └── 0X-*.md               # Capítulos 01 a 07 e desafio da campanha comercial
+│   └── 0X-*.md               # Capítulos 01 a 04 e desafio da campanha comercial
 ├── entregas/                 # Exclusivo para as entregas dos trainees via Fork + PR
 │   └── .gitkeep
 ├── interno/                  # Material da equipe (não publicado no site)
@@ -105,7 +99,7 @@ O conteúdo de base (Git, GitHub, Python, lógica, `uv`, Docker, MkDocs…) fica
 │   ├── checklist-modulo.md   # Checklist de PR para autores de módulo
 │   ├── pendencias.md         # Pendências antes de publicar
 │   └── respostas-pesquisa.md # Respostas esperadas (arquivo local, ignorado pelo Git)
-├── data/                     # Bases originais (somente leitura): vendas, avaliações, tempos e leads
+├── data/                     # Bases originais (somente leitura): vendas e leads
 ├── mkdocs.yml                # Configuração do MkDocs
 ├── pyproject.toml            # Dependências e configuração do projeto (uv)
 ├── uv.lock                   # Lockfile determinístico do uv

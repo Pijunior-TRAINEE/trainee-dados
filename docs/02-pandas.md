@@ -4,7 +4,7 @@
     Para trainees que já conhecem o básico de Python (variáveis, listas, dicionários e funções) e vão
     trabalhar pela primeira vez com bases de dados tabulares.
 
-    **Tempo estimado:** de 3 h a 4 h (leitura, prática e desafio).
+    **Tempo estimado:** 4 h (leitura, prática e desafio).
 
 **Ao final, você será capaz de:**
 
@@ -19,11 +19,14 @@
     Prepare o ambiente com o `uv` (veja [Ambientes virtuais Python e uv](https://pijunior-ufmg.github.io/pi-lib/tools/python-uv/)), dentro da pasta do seu módulo:
 
     ```bash
-    uv add pandas jupyter
+    uv add pandas
+    uv add --dev ipykernel
     ```
 
-    Você pode executar os exemplos em um **notebook Jupyter** (inclusive dentro do VS Code). No trainee
-    trabalhamos com **CSV**; se precisar ler planilhas `.xlsx`, instale também o `openpyxl` (`uv add
+    Faça os exemplos em um **notebook Jupyter**, no VS Code. Nunca usou, ou só conhece o Colab? Siga o guia
+    [Notebooks Jupyter: do Colab ao VS Code](https://pijunior-ufmg.github.io/pi-lib/tools/jupyter-notebook/).
+
+    No trainee trabalhamos com **CSV**; se precisar ler planilhas `.xlsx`, instale também o `openpyxl` (`uv add
     openpyxl`) e use a mesma lógica de `read_*`.
 
 ---
@@ -405,7 +408,9 @@ relatórios posteriores**.
 ## 13. Desafio: preparação de uma base comercial
 
 Uma empresa disponibilizou um arquivo contendo registros de vendas, mas a base apresenta inconsistências.
-A base de trabalho está em [`data/vendas.csv`](https://github.com/Pijunior-TRAINEE/trainee-dados/blob/main/data/vendas.csv) deste repositório.
+A base de trabalho é a mesma do capítulo 01,
+[`data/vendas.csv`](https://github.com/Pijunior-TRAINEE/trainee-dados/blob/main/data/vendas.csv). A base tratada que você
+gerar aqui será usada nos capítulos 03 e 04.
 
 **O trainee deverá:**
 
@@ -418,24 +423,40 @@ A base de trabalho está em [`data/vendas.csv`](https://github.com/Pijunior-TRAI
 7. Realizar a limpeza necessária.
 8. Criar uma coluna de faturamento.
 9. Agrupar os resultados por região.
-10. Exportar a base tratada em CSV.
+10. Exportar a base tratada como `entregaveis/vendas_tratadas.csv`.
 
 Exemplo de exportação:
 
 ```python
 df_tratado.to_csv(
-    "vendas_tratadas.csv",
+    "entregaveis/vendas_tratadas.csv",
     index=False,
 )
 ```
+
+??? tip "Pista: a coluna `Valor` não vira número"
+    Há valores como `R$ 3500` e `150,00`, guardados como texto. Padronize antes de converter:
+
+    ```python
+    df["Valor"] = (
+        df["Valor"].astype(str)
+        .str.replace("R$", "", regex=False)
+        .str.replace(",", ".", regex=False)
+        .str.strip()
+        .astype(float)
+    )
+    ```
+
+??? tip "Pista: a mesma venda aparece duas vezes?"
+    Nem toda linha parecida é duplicata. Compare **todas** as colunas, inclusive a data, antes de remover.
 
 !!! success "Entregável esperado"
     Um **notebook Jupyter (`.ipynb`)** que **você cria do zero** — não há notebook pronto para baixar. Ele deve
     conter os códigos utilizados, as justificativas das transformações e uma breve explicação sobre como a
     qualidade dos dados influencia a confiabilidade de um dashboard empresarial.
 
-    Salve em `entregas/<seu-nome>/dados/modulo-02/src/` junto com a base tratada exportada (em `entregaveis/`, se
-    desejar) — veja [como entregar os exercícios](index.md).
+    Salve em `entregas/<seu-nome>/dados/modulo-02/src/` e a base tratada em `entregaveis/`. Veja
+    [como entregar](index.md#como-entregar).
 
 ---
 
@@ -463,5 +484,5 @@ Marque o que você já consegue fazer:
 
 *Links verificados em: [06/12/2026]*
 
-**Capítulo anterior:** [01. Introdução à Ciência de Dados](01-introducao.md)
-**Próximo capítulo:** [03. Visualização de dados](03-visualizacao.md)
+**Capítulo anterior:** [01. Do problema aos dados](01-introducao.md)
+**Próximo capítulo:** [03. Gráficos e medidas](03-visualizacao.md)

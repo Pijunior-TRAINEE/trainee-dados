@@ -17,29 +17,19 @@ markdown_extensions:
   - tables
   - toc:
       permalink: true
-  - pymdownx.arithmatex:
-      generic: true
-      smart_dollar: true
   - pymdownx.details
   - pymdownx.superfences
   - pymdownx.tasklist:
       custom_checkbox: true
 
-extra_javascript:
-  - javascripts/mathjax.js
-  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
-
 nav:
   - Início: index.md
-  - Fundamentos de Ciência de Dados:
-      - "Introdução à Ciência de Dados": 01-introducao.md
+  - Dados e painéis:
+      - "Do problema aos dados": 01-introducao.md
       - "Pandas: manipulação, limpeza e filtragem": 02-pandas.md
-      - "Visualização de Dados": 03-visualizacao.md
-      - "Fundamentos de Probabilidade": 04-probabilidade.md
-      - "Amostragem e Distribuições": 05-amostragem.md
-      - "Intervalos de Confiança": 06-intervalos-confianca.md
-      - "Testes de Hipótese e P-valor": 07-testes-hipotese-pvalor.md
-  - "Desafio: campanha comercial": desafio-campanha-comercial.md
+      - "Gráficos e medidas": 03-visualizacao.md
+      - "Painel com Streamlit": 04-painel-streamlit.md
+      - "Desafio: painel da campanha comercial": desafio-campanha-comercial.md
 
 copyright: >
   Equipe de Projetos — Pi Júnior UFMG

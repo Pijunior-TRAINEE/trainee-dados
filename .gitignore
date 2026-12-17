@@ -1,7 +1,11 @@
 site/
 __pycache__/
 .venv/
+.ipynb_checkpoints/
 .DS_Store
 
 # Gabarito da equipe: nunca commitar
 interno/respostas-pesquisa.md
+
+# Senhas do Streamlit: nunca commitar
+**/.streamlit/secrets.toml
