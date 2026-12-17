@@ -1,319 +1,237 @@
-# 03. Visualização de dados
+# 03. Gráficos e medidas
 
 !!! info "Para quem é este capítulo"
-    Para trainees que já sabem carregar e preparar dados com Pandas (Capítulo 02) e agora precisam
+    Para trainees que já carregam e preparam dados com Pandas ([capítulo 02](02-pandas.md)) e agora precisam **entender** e
     **comunicar** o que encontraram.
 
-    **Tempo estimado:** de 3 h a 4 h (leitura, prática e desafio).
+    **Tempo estimado:** 4 h (leitura, prática e desafio).
 
 **Ao final, você será capaz de:**
 
-- explicar o papel da visualização na análise e na comunicação de resultados;
 - escolher o tipo de gráfico adequado a cada pergunta;
-- construir gráficos de linhas e barras com Matplotlib;
-- construir histogramas e gráficos de dispersão com Seaborn;
-- interpretar um gráfico sem confundir associação com causa;
-- aplicar princípios de uma boa visualização empresarial.
+- construir gráficos com Matplotlib e Seaborn;
+- descrever uma distribuição com média, mediana e desvio-padrão;
+- comparar grupos com taxas, deixando claro o denominador e o tamanho de cada grupo;
+- interpretar um resultado sem confundir associação com causa.
 
 !!! tip "Antes de começar: preparação do ambiente"
     ```bash
-    uv add matplotlib seaborn
+    uv add pandas matplotlib seaborn
+    uv add --dev ipykernel
     ```
 
-    Os exemplos assumem que você já tem um `DataFrame` chamado `df` (como o do Capítulo 02). Quando um
-    exemplo usar uma coluna que não existe na sua base, adapte o nome da coluna.
+    Os exemplos usam a base tratada do capítulo 02. Copie `vendas_tratadas.csv` para a pasta `data/` do seu módulo 03:
+
+    ```python
+    import matplotlib.pyplot as plt
+    import pandas as pd
+    import seaborn as sns
+
+    df = pd.read_csv("data/vendas_tratadas.csv", parse_dates=["Data"])
+    ```
+
+    Se o notebook estiver em `src/`, o caminho é `../data/vendas_tratadas.csv`. Dúvidas com kernel ou caminhos? Veja
+    [Notebooks Jupyter](https://pijunior-ufmg.github.io/pi-lib/tools/jupyter-notebook/#7-problemas-comuns).
 
 ---
 
-## 1. Apresentação
+## 1. Comece pela pergunta
 
-Após organizar e preparar os dados, surge uma nova necessidade: **compreender e comunicar** os resultados
-encontrados.
-
-Uma tabela pode conter milhares de registros e diversas variáveis, tornando difícil identificar rapidamente
-padrões e tendências. A visualização de dados permite representar informações por meio de elementos gráficos,
-facilitando a interpretação e a comunicação dos resultados.
-
-Em projetos empresariais, essa competência é especialmente importante porque gestores nem sempre precisam
-conhecer os detalhes técnicos de uma análise. Eles precisam compreender **o que os resultados significam e
-quais decisões podem ser tomadas** a partir deles.
-
----
-
-## 2. O que é visualização de dados?
-
-Visualização de dados é o processo de representar informações visualmente para facilitar sua exploração,
-interpretação e comunicação.
-
-Uma boa visualização deve permitir que o observador compreenda rapidamente:
-
-- O que está sendo apresentado?
-- Quais variáveis estão sendo analisadas?
-- Quais padrões podem ser identificados?
-- Existem diferenças importantes?
-- Qual conclusão pode ser extraída?
-
-!!! note "Visualização não substitui estatística"
-    A visualização **não substitui a análise estatística**. Ela funciona como uma ferramenta complementar
-    para investigar e apresentar informações.
-
----
-
-## 3. Principais bibliotecas utilizadas
-
-### 3.1 Matplotlib
-
-Matplotlib é uma biblioteca Python utilizada para produzir gráficos e visualizações de diferentes tipos. É
-bastante flexível e permite controlar diversos elementos da representação visual.
-
-```python
-import matplotlib.pyplot as plt
-```
-
-### 3.2 Seaborn
-
-Seaborn é uma biblioteca de visualização estatística construída sobre o Matplotlib. Ela se integra ao Pandas
-e oferece funções que facilitam a criação de gráficos estatísticos.
-
-```python
-import seaborn as sns
-```
-
-As duas bibliotecas podem ser utilizadas **em conjunto**.
-
----
-
-## 4. Escolha adequada dos gráficos
-
-Um dos erros mais comuns na visualização de dados é escolher um gráfico **apenas pela aparência**. A
-representação precisa estar relacionada à pergunta que desejamos responder.
+Um dos erros mais comuns é escolher um gráfico **apenas pela aparência**. Escreva a pergunta primeiro; ela indica o gráfico.
 
 | Tipo de gráfico | Finalidade | Exemplo empresarial |
 |-----------------|------------|---------------------|
 | Barras | Comparar categorias. | Faturamento por produto. |
 | Linhas | Observar mudanças ao longo do tempo. | Evolução mensal das vendas. |
-| Dispersão | Investigar relações entre variáveis. | Investimento em marketing e vendas. |
-| Histograma | Observar a distribuição de uma variável. | Distribuição do ticket médio. |
+| Dispersão | Investigar relações entre variáveis. | Quantidade vendida e faturamento. |
+| Histograma | Observar a distribuição de uma variável. | Distribuição do valor das vendas. |
 | Boxplot | Comparar distribuições e identificar possíveis valores atípicos. | Distribuição de vendas por região. |
 | Setores | Mostrar participação em um total. | Participação percentual das categorias. |
 
-!!! tip "Ideia central"
-    Não existe um gráfico universalmente melhor. A escolha depende **da natureza dos dados e da pergunta**
-    que precisa ser respondida.
-
 ---
 
-## 5. Construindo gráficos com Matplotlib
+## 2. Comparar e acompanhar: barras e linhas
 
-Considere os seguintes dados:
+O **Matplotlib** controla cada elemento do gráfico. Barras comparam categorias:
 
 ```python
-import matplotlib.pyplot as plt
+por_produto = df.groupby("Produto")["Faturamento"].sum().sort_values()
 
-meses = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun"]
-faturamento = [12000, 15000, 14000, 18000, 22000, 20000]
+plt.figure(figsize=(8, 5))
+plt.barh(por_produto.index, por_produto.values)
+plt.title("Faturamento por produto")
+plt.xlabel("Faturamento (R$)")
+plt.tight_layout()
+plt.show()
 ```
 
-### 5.1 Gráfico de linhas
+Linhas mostram a evolução no tempo:
 
 ```python
+por_mes = df.groupby(df["Data"].dt.strftime("%Y-%m"))["Faturamento"].sum()
+
 plt.figure(figsize=(10, 5))
-plt.plot(
-    meses,
-    faturamento,
-    marker="o",
-)
-plt.title("Evolução do Faturamento")
+plt.plot(por_mes.index, por_mes.values, marker="o")
+plt.title("Evolução do faturamento")
 plt.xlabel("Mês")
 plt.ylabel("Faturamento (R$)")
 plt.grid(True)
 plt.show()
 ```
 
-O gráfico permite observar a evolução do faturamento ao longo dos meses. Observe que utilizamos **título e
-identificação dos eixos**: esses elementos são essenciais para evitar ambiguidades.
-
-### 5.2 Gráfico de barras
-
-```python
-produtos = ["Notebook", "Mouse", "Teclado", "Monitor"]
-vendas = [45, 120, 90, 35]
-
-plt.figure(figsize=(8, 5))
-plt.bar(produtos, vendas)
-plt.title("Quantidade Vendida por Produto")
-plt.xlabel("Produto")
-plt.ylabel("Quantidade")
-plt.show()
-```
-
-Esse gráfico permite comparar o desempenho das categorias.
+**Título, eixos e unidades** são essenciais para evitar ambiguidades. Confira também se o último mês está completo: um mês pela
+metade parece uma queda.
 
 ---
 
-## 6. Visualizações estatísticas com Seaborn
+## 3. Entender como os valores se espalham
 
-O Seaborn oferece ferramentas específicas para investigar distribuições e relações entre variáveis.
-
-### 6.1 Histograma
+Antes de resumir uma coluna em um número, veja como ela se distribui. O **Seaborn**, construído sobre o Matplotlib, facilita esses
+gráficos.
 
 ```python
-sns.histplot(
-    data=df,
-    x="Faturamento",
-    bins=15,
-    kde=True,
-)
-plt.title("Distribuição do Faturamento")
+sns.histplot(data=df, x="Faturamento", bins=15)
+plt.title("Distribuição do valor das vendas")
+plt.xlabel("Valor da venda (R$)")
+plt.ylabel("Quantidade de vendas")
 plt.show()
 ```
 
-O histograma permite observar **como os valores estão distribuídos**. O parâmetro `kde=True` acrescenta uma
-curva suavizada da distribuição.
+A distribuição mostra onde os valores se concentram, o quanto se espalham e se há valores extremos. É comum a maioria das
+compras ter valor baixo e poucas terem valor muito alto: a distribuição é **assimétrica**.
 
-### 6.2 Gráfico de dispersão
+### Média, mediana e desvio-padrão
+
+| Medida | O que é | Cuidado |
+|---|---|---|
+| **Média** | Soma dos valores dividida pela quantidade | Poucos valores extremos a deslocam |
+| **Mediana** | Valor central da sequência ordenada | Não mostra o peso dos valores altos no total |
+| **Desvio-padrão** | Quanto os valores se afastam da média | Também é afetado por extremos |
 
 ```python
-sns.scatterplot(
-    data=df,
-    x="Investimento_Marketing",
-    y="Faturamento",
-)
-plt.title("Marketing e Faturamento")
-plt.show()
+valores = pd.Series([80, 95, 100, 110, 120, 130, 2500])
+
+print("Média:", round(valores.mean(), 1))      # 447.9
+print("Mediana:", valores.median())            # 110.0
+print("Desvio-padrão:", round(valores.std(), 1))
 ```
 
-Esse gráfico permite investigar se existe alguma **associação** entre investimento em marketing e
-faturamento.
+!!! tip "Ticket médio pode enganar"
+    Uma única venda de R$ 2.500 levou a média a R$ 448, valor que nenhum cliente típico pagou. Nesse cenário, a **mediana**
+    representa melhor o comportamento comum. Apresente as duas.
+
+---
+
+## 4. Comparar grupos com justiça
+
+### Taxa sobre o quê?
+
+Uma taxa só faz sentido com o **denominador** explícito. Imagine uma campanha com 100 contatos, 20 propostas enviadas e 5
+projetos fechados:
+
+| Taxa de fechamento | Conta | O que responde |
+|---|---|---|
+| Sobre os contatos | 5 de 100 = 5% | Quanto rende abordar alguém? |
+| Sobre as propostas | 5 de 20 = 25% | Quanto rende enviar uma proposta? |
+
+As duas estão certas e respondem a **perguntas diferentes**. Escreva sempre sobre o que a taxa foi calculada.
+
+### O grupo é grande o bastante?
+
+| Canal | Contatos | Fechamentos | Taxa |
+|---|---|---|---|
+| Evento | 4 | 2 | 50% |
+| Site | 200 | 40 | 20% |
+
+O evento parece melhor, mas um único fechamento a menos derrubaria a taxa para 25%. **Em grupos pequenos, o acaso pesa muito.**
+Mostre o tamanho de cada grupo ao lado da taxa e evite decidir com base em poucos casos.
+
+### Quem ficou de fora?
+
+Uma empresa quer saber a satisfação de **todos** os clientes, mas pesquisa só quem foi a um evento promocional. Esse grupo pode
+ser diferente dos demais. É o **viés de seleção**, e aumentar a amostra não o corrige.
+
+!!! info "Para aprofundar, quando um projeto pedir"
+    Na Pi lib: [Amostragem](https://pijunior-ufmg.github.io/pi-lib/aprofundamento/dados/amostragem/),
+    [Intervalos de confiança](https://pijunior-ufmg.github.io/pi-lib/aprofundamento/dados/intervalos-de-confianca/),
+    [Testes de hipótese](https://pijunior-ufmg.github.io/pi-lib/aprofundamento/dados/testes-de-hipotese/) e
+    [Probabilidade](https://pijunior-ufmg.github.io/pi-lib/aprofundamento/dados/probabilidade/). Não são necessários para esta trilha.
+
+---
+
+## 5. Procurar relações: dispersão
+
+```python
+sns.scatterplot(data=df, x="Quantidade", y="Faturamento")
+plt.title("Quantidade e faturamento por venda")
+plt.xlabel("Quantidade (unidades)")
+plt.ylabel("Faturamento (R$)")
+plt.show()
+```
 
 !!! warning "Associação não é causa"
     Uma associação observada **não demonstra, por si só**, que uma variável causa alterações na outra.
 
 ---
 
-## 7. Como interpretar uma visualização?
+## 6. Interpretar o que o gráfico mostra
 
-Produzir um gráfico é apenas uma parte do processo. O analista também precisa **interpretar** o que está
-sendo apresentado.
-
-Considere um gráfico de faturamento mensal que demonstra crescimento entre janeiro e junho.
+Considere um gráfico de faturamento mensal que cresce entre janeiro e junho.
 
 !!! failure "Interpretação superficial"
     "O faturamento aumentou ao longo do período."
 
 !!! success "Interpretação mais adequada"
-    "O faturamento apresentou crescimento no período analisado, com maior valor registrado em maio.
-    Entretanto, seria necessário investigar fatores como sazonalidade, campanhas comerciais e mudanças na
-    quantidade de vendas para compreender as possíveis razões desse comportamento."
+    "O faturamento cresceu no período analisado, com maior valor em maio. Seria necessário investigar sazonalidade, campanhas
+    comerciais e mudanças na quantidade de vendas para compreender as possíveis razões."
 
-A segunda interpretação é mais cuidadosa porque **diferencia o padrão observado de uma explicação causal
-ainda não comprovada**.
+A segunda **diferencia o padrão observado de uma explicação ainda não comprovada**.
 
----
+Antes de mostrar um gráfico a alguém, confira:
 
-## 8. Princípios de uma boa visualização
-
-Uma visualização empresarial precisa apresentar:
-
-### 8.1 Clareza
-
-O gráfico deve comunicar uma mensagem compreensível.
-
-### 8.2 Precisão
-
-Escalas, valores e proporções não devem distorcer os resultados.
-
-### 8.3 Contextualização
-
-Títulos, unidades de medida e períodos precisam estar identificados.
-
-### 8.4 Simplicidade
-
-Elementos decorativos desnecessários devem ser evitados.
-
-### 8.5 Adequação
-
-O gráfico precisa ser compatível com a pergunta analisada.
-
-### 8.6 Acessibilidade
-
-A informação não deve depender **exclusivamente** da distinção entre cores para ser compreendida.
+- **Clareza:** comunica uma mensagem compreensível.
+- **Precisão:** escalas e proporções não distorcem o resultado.
+- **Contexto:** título, unidade e período estão identificados.
+- **Simplicidade:** não há enfeite desnecessário.
+- **Acessibilidade:** a informação não depende só das cores.
 
 ---
 
-## 9. Visualização e dashboards empresariais
+## 7. Desafio: responder às suas perguntas
 
-Um **dashboard** é uma interface que reúne indicadores e visualizações relevantes para acompanhar
-determinada atividade ou desempenho. Um dashboard comercial pode apresentar:
+Volte às **três perguntas** que você escreveu no capítulo 01 e responda a elas com `vendas_tratadas.csv`.
 
-- faturamento total;
-- quantidade de vendas;
-- ticket médio;
-- desempenho por produto;
-- evolução temporal;
-- resultados por região.
+**O que fazer:**
 
-Entretanto, a quantidade de gráficos não determina a qualidade de um dashboard. Cada elemento precisa possuir
-uma finalidade e contribuir para responder às necessidades do usuário.
+1. Para cada pergunta, escolha e construa o gráfico adequado.
+2. Construa também um **histograma** do valor das vendas e compare média e mediana. Qual você mostraria ao cliente?
+3. Compare as regiões usando o faturamento **e** a quantidade de vendas de cada uma. A conclusão muda?
 
-!!! tip "Na prática, na Pi Júnior"
-    Isso significa compreender **previamente quais decisões o cliente deseja apoiar** antes de começar a
-    desenvolver a interface.
+Para **cada gráfico**, responda em duas a quatro frases:
 
----
-
-## 10. Desafio: construção de uma análise visual de vendas
-
-Utilize a base [`data/vendas.csv`](https://github.com/Pijunior-TRAINEE/trainee-dados/blob/main/data/vendas.csv) (colunas `Cliente`, `Produto`, `Quantidade`, `Valor`, `Regiao` e `Data`). Os exemplos acima usam colunas ilustrativas (`Faturamento`, `Investimento_Marketing`): na base real, crie `Faturamento = Quantidade * Valor` e use `Quantidade` × `Faturamento` no gráfico de dispersão.
-
-!!! warning "Trate a coluna `Valor` antes de multiplicar"
-    Há valores como `R$ 3500` e `150,00` (texto). Padronize-os antes de converter para número, por exemplo:
-
-    ```python
-    df["Valor"] = (
-        df["Valor"].astype(str)
-        .str.replace("R$", "", regex=False)
-        .str.replace(",", ".", regex=False)
-        .str.strip()
-        .astype(float)
-    )
-    ```
-
-    Converta `Data` com `pd.to_datetime` para agrupar por mês. Linhas com `Quantidade` ou `Valor` ausentes devem ser tratadas e justificadas.
-
-Com a base tratada, o trainee deverá produzir:
-
-1. Um **gráfico de barras** para comparar o faturamento por produto.
-2. Um **gráfico de linhas** para demonstrar a evolução mensal.
-3. Um **histograma** para investigar a distribuição dos valores de venda.
-4. Um **gráfico de dispersão** para analisar a relação entre duas variáveis numéricas.
-
-Para **cada gráfico**, deverá responder:
-
-- Qual pergunta está sendo investigada?
-- Por que esse tipo de gráfico foi escolhido?
+- Qual pergunta ele responde?
 - Qual padrão pode ser observado?
-- Quais limitações existem na interpretação?
+- O que **não** dá para concluir só com ele?
+
+Por fim, escolha até **quatro indicadores** que o gestor deveria ver toda semana. Eles serão a base do painel do próximo capítulo.
 
 !!! success "Entregável esperado"
-    Um **notebook Jupyter (`.ipynb`)** que **você cria do zero**, com as visualizações, suas respectivas
-    interpretações e uma proposta de indicadores que poderiam compor um dashboard empresarial. Exporte os
-    gráficos para `entregaveis/` se quiser.
+    Um **notebook Jupyter (`.ipynb`)** que **você cria do zero**, com os gráficos, as interpretações e a lista de indicadores.
 
-    Salve em `entregas/<seu-nome>/dados/modulo-03/src/` (veja [como entregar os exercícios](index.md)).
+    Salve em `entregas/<seu-nome>/dados/modulo-03/src/`. Veja [como entregar](index.md#como-entregar).
 
 ---
 
-## 11. Checklist
+## 8. Checklist
 
 Marque o que você já consegue fazer:
 
 - [ ] Escolho o tipo de gráfico a partir da pergunta, e não da aparência.
-- [ ] Construo um gráfico de linhas e um de barras com Matplotlib, com título e eixos identificados.
-- [ ] Construo um histograma e um gráfico de dispersão com Seaborn.
-- [ ] Interpreto um gráfico separando o padrão observado de uma explicação causal.
-- [ ] Reconheço problemas de clareza, precisão e acessibilidade em uma visualização.
-- [ ] Proponho indicadores para um dashboard a partir de uma necessidade do cliente.
+- [ ] Construo gráficos de barras, linhas, histograma e dispersão, com título e eixos identificados.
+- [ ] Sei quando a mediana descreve melhor os dados do que a média.
+- [ ] Digo sobre o que cada taxa foi calculada e mostro o tamanho dos grupos.
+- [ ] Reconheço um viés de seleção.
+- [ ] Separo o padrão observado de uma explicação causal.
 
 ---
 
@@ -324,7 +242,6 @@ Marque o que você já consegue fazer:
 | [Matplotlib: Tutorials](https://matplotlib.org/stable/tutorials/) | Documentação oficial | en | Construção e personalização de gráficos. Comece pelo **Pyplot tutorial**. |
 | [Seaborn: User guide and tutorial](https://seaborn.pydata.org/tutorial.html) | Documentação oficial | en | Gráficos estatísticos, distribuições e relações entre variáveis. |
 
-*Links verificados em: [06/12/2026]*
-
 **Capítulo anterior:** [02. Manipulação, limpeza e filtragem de dados com Pandas](02-pandas.md)
-**Próximo capítulo:** [04. Fundamentos de Probabilidade](04-probabilidade.md)
+
+**Próximo capítulo:** [04. Painel com Streamlit](04-painel-streamlit.md)
