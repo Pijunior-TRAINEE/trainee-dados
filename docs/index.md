@@ -60,3 +60,6 @@ entregas/<seu-nome>/dados/modulo-0X/
   [Amostragem](https://pijunior-ufmg.github.io/pi-lib/aprofundamento/dados/amostragem/),
   [Intervalos de confiança](https://pijunior-ufmg.github.io/pi-lib/aprofundamento/dados/intervalos-de-confianca/) e
   [Testes de hipótese](https://pijunior-ufmg.github.io/pi-lib/aprofundamento/dados/testes-de-hipotese/).
+- **Projeto real:** o [Pi-Delivery](https://pijunior-ufmg.github.io/pi-lib/poc/pidelivery/) mostra de onde vêm dados como os desta trilha. Veja o
+  [ETL](https://pijunior-ufmg.github.io/pi-lib/poc/pidelivery/etl/), que transforma milhares de arquivos JSON em duas tabelas limpas, e as
+  [duas saídas da etapa de IA](https://pijunior-ufmg.github.io/pi-lib/poc/pidelivery/tratamento-com-ia/#45-as-saidas), uma para leitura e outra para análise.
