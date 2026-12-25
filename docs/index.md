@@ -44,7 +44,7 @@ entregas/<seu-nome>/dados/modulo-0X/
 - **Não há arquivo pronto para baixar:** você cria o notebook ou o painel e documenta o raciocínio, não só o resultado.
 - Notebooks precisam executar do início ao fim. Veja [Notebooks Jupyter: antes de entregar](https://pijunior-ufmg.github.io/pi-lib/tools/jupyter-notebook/#6-antes-de-entregar).
 - **Nunca edite** os arquivos de `docs/` nem as bases originais em `data/`, e nunca crie `.git` dentro da entrega.
-- O passo a passo de Fork, commit e Pull Request está no `README.md` do repositório.
+- O passo a passo de fork e Pull Request, o modelo da nota e como é o retorno estão em [como entregar](https://pijunior-ufmg.github.io/pi-lib/tools/como-entregar/), na Pi lib.
 
 !!! tip "Preparando o ambiente"
     Dentro da pasta do seu módulo, rode `uv init --bare` e o `uv add` indicado no capítulo. Veja
