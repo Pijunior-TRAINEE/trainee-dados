@@ -207,12 +207,12 @@ Escreva de 3 a 6 linhas na sua nota (seção 5) contendo:
 ## 5. Entregável documentado
 
 > Função desta seção: o trainee registra o que fez e o que aprendeu em uma nota em Markdown.
-> A nota é parte da avaliação: mostra o raciocínio, não só o resultado.
+> A nota faz parte da entrega: mostra o raciocínio, não só o resultado.
 
 ### O que entregar
 
 1. O resultado do desafio (código, arquivos ou link), conforme os critérios de pronto.
-2. Uma **nota em Markdown** com o modelo abaixo.
+2. Uma **nota em Markdown** no modelo da Pi lib.
 
 **Onde entregar:** no **seu fork** deste repositório, em `entregas/<seu-nome>/<trilha>/modulo-0X/`, por meio de um **Pull Request** para a `main`.
 
@@ -243,57 +243,15 @@ Observações:
 - **Nunca crie um `.git` dentro da sua pasta de entrega** (isso gera um submódulo quebrado no PR). Se o desafio exigir um repositório próprio, entregue o histórico como texto (ex.: saída de `git log --graph --oneline --all` na nota) ou publique o repositório à parte e coloque o link na nota.
 - Nomes de arquivos e pastas em minúsculas, sem acentos e sem espaços (use hífen).
 
-### Modelo da nota
+### Modelo da nota e retorno
 
-````markdown
-# [Nome do módulo]: nota de [Seu Nome]
+O [modelo da nota](https://pijunior-ufmg.github.io/pi-lib/tools/como-entregar/#3-modelo-da-nota), as dicas de escrita e [como é o retorno](https://pijunior-ufmg.github.io/pi-lib/tools/como-entregar/#4-como-e-o-retorno) estão na Pi lib. Não copie esses textos para o módulo: use o link.
 
-## Contexto
-O que eu precisava resolver, em 2 ou 3 frases.
-
-## O que eu fiz
-As decisões principais, na ordem em que aconteceram.
-Inclua trechos de código ou comandos importantes em blocos com a linguagem indicada.
-
-## O que deu errado e como resolvi
-Pelo menos um erro, dúvida ou beco sem saída que encontrei, e como saí dele.
-
-## Resposta à pergunta de pesquisa
-Minha resposta, com minhas palavras.
-
-**Fontes:**
-- [Título da fonte](link)
-
-## Como reproduzir
-Passos para outra pessoa conseguir repetir meu resultado.
-
-## Dúvidas que ficaram
-O que ainda não está claro para mim.
-````
-
-### Diretrizes para a nota
-
-- **Primeira pessoa e linguagem própria.** Não copie trechos de fontes; resuma e cite o link.
-- **Curta:** de 1 a 2 páginas. Clareza vale mais que volume.
-- **Mostre o processo**, incluindo erros: eles são a parte mais valiosa da nota.
-- **Código em blocos** com a linguagem indicada (` ```python `, ` ```bash `).
-- **Nada de segredos:** chaves de API, senhas e tokens nunca entram na nota nem no código.
-- **Revise antes de enviar:** releia como se você fosse outra pessoa tentando reproduzir.
-
-### Como a nota é avaliada
-
-| Critério | Em desenvolvimento | Adequado | Excelente |
-|----------|--------------------|----------|-----------|
-| **Funciona** | O resultado não atende aos critérios de pronto | Atende aos critérios de pronto | Atende e trata casos especiais |
-| **Entendimento** | Descreve *o que* fez | Explica *por que* fez | Compara alternativas e justifica a escolha |
-| **Pesquisa** | Sem fontes ou fontes fracas | Fontes relevantes citadas | Fontes variadas, comparadas e testadas |
-| **Documentação** | Difícil de reproduzir | Outra pessoa consegue reproduzir | Clara, organizada e com erros e aprendizados |
-| **Autonomia** | Dependeu de ajuda para avançar | Pediu ajuda após tentar e registrar o que tentou | Resolveu sozinho e ajudou outros |
-
-!!! note "Diretrizes para o avaliador (remover antes de publicar)"
-    - O **feedback** do revisor deve usar perguntas e sugestões, no mesmo espírito do code review (apontar o trecho, explicar o motivo, propor um caminho).
-    - Dúvida registrada na nota é sinal de maturidade, não de fraqueza: não desconte nota por isso.
-    - Guarde as notas aprovadas como **material de consulta** para as próximas turmas (com autorização do autor).
+!!! note "Diretrizes para quem corrige (remover antes de publicar)"
+    - Não há nota numérica: confira a **completude** da entrega e deixe **comentários** sobre pontos específicos.
+    - O **feedback** deve usar perguntas e sugestões, no mesmo espírito do code review (apontar o trecho, explicar o motivo, propor um caminho).
+    - Dúvida registrada na nota é sinal de maturidade, não de fraqueza: não conta contra a pessoa.
+    - Guarde as notas como **material de consulta** para as próximas turmas (com autorização do autor).
 
 ---
 
